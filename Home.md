@@ -32,19 +32,32 @@ _Version 0.01.0_
 
 ## Polygon Encoding Considerations
 
+The ecosystem of polygon specifications and software implementations of those specifications varies in how polygons are encoded. For example, some specifications require the last node of a polygon to be equivalent to the first as in the triangle described by the four nodes (0 0, 2 0, 1 2, 0 0), whereas others can represent a triangle with only three nodes as in (0 0, 2 0, 1 2).  In general, we recommend following conventions described in [ [OGC_SFA] ](#ogc_sfa), which define a polygon as follows:
+
+> A Polygon is a planar Surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior
+> boundary defines a hole in the Polygon.
+
+### Polygon Node Order within Rings
+
+Nodes within a polygon exterior or interior boundary (also known as a ring) are encoded clockwise or anticlockwise around the polygon.  Geospatial software may use the [ [Shoelace-alrogithm] ](#shoelace) to compute polygon area. This method requires that the order of nodes within the outer ring is opposite that of any holes. Therefore, we require that node orientation of holes is opposite that of outer rings. We recommend following the [ [OGC_SFA] ](#ogc_sfa) convention of using anticlockwise order for outer rings and clockwise order for holes.
+
+We recommend that the polygon node order be specified by the attribute `outer_ring_order` which is assigned to the coordinate index variable for the polygon geometry. The values currently defined for `outer_ring_order` are: 
+
+`anticlockwise`  
+Node order for the outer polygon ring is anticlockwise.
+
+`clockwise`  
+Node order for the outer polygon ring is clockwise.
+
 ### First and Last Node Equivalence
 
-Some polygon specifications and geospatial software require the last node defining polygon geometry to be equivalent to the first, while others do not.  For example, the nodes of a triangle could be represented as (0 0, 1 2, 2 0, 0 0) or (0 0, 1 2, 2 0). We recommend following the [ [OGC_SFA] ](#ogc_sfa) convention of topologically closing polygons by making the first and last polygon node coordinates equivalent. We recommend that the closure convention be specified by the attribute `closure_convention` which is assigned to the coordinate index variable for the polygon geometry. The values currently defined for `closure_convention` are: 
+We recommend following the [ [OGC_SFA] ](#ogc_sfa) convention of topologically closing polygons by making the first and last polygon node coordinates within a ring equivalent. We recommend that the closure convention be specified by the attribute `closure_convention` which is assigned to the coordinate index variable for the polygon geometry. The values currently defined for `closure_convention` are: 
 
 `last_node_equals_first`  
 The last node in the coordinates of each polygon ring is equivalent to the first node in the same ring.
 
 `last_node_independent_of_first`  
 The last node in the coordinates of each polygon ring may or may not be equivalent to the first node in the same ring.
-
-### Polygon Ring Order
-
-
 
 ## Multiple Geometry Abstractions (Point and Polygon) In a Single Group
 
@@ -61,3 +74,4 @@ The last node in the coordinates of each polygon ring may or may not be equivale
 ### References
 
 * <a name="ogc_sfa"></a>[OGC_SFA] [OpenGIS Implementation Standard for Geographic information - Simple feature access - Part 1: Common architecture](http://www.opengeospatial.org/standards/sfa). OGC document 06-103r4 version 1.2.1. 28 May 2011.
+* <a name="shoelace"></a>[Shoelace-alrogithm] [Shoelace formula](https://en.wikipedia.org/wiki/Shoelace_formula). Wikipedia.
