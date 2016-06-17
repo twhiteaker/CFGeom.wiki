@@ -37,7 +37,9 @@ The ecosystem of polygon specifications and software implementations of those sp
 > A Polygon is a planar Surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior
 > boundary defines a hole in the Polygon.
 
-### Polygon Node Order within Rings
+### Polygon Node Order within Rings (Polygon Holes)
+
+For coordinate index variables with attribute `geom_type = "polygon"` or `geom_type = "multipolygon"`, if holes are present in one or more polygon features, the coordinate index values shall include a negative integer flagging the start of each hole. In this case, the variable shall include a `hole_break_value` attribute to indicate the flag value. Hole indices must be preceded by the coordinate indices of the polygon exterior (i.e. <exterior indices><hole break value><hole/interior indices>).
 
 Nodes within a polygon exterior or interior boundary (also known as a ring) are encoded clockwise or anticlockwise around the polygon.  Geospatial software may use the [ [Shoelace-alrogithm] ](#shoelace) to compute polygon area. This method requires that the order of nodes within the outer ring is opposite that of any holes. Therefore, we require that node orientation of holes is opposite that of outer rings. We recommend following the [ [OGC_SFA] ](#ogc_sfa) convention of using anticlockwise order for outer rings and clockwise order for holes.
 
