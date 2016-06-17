@@ -30,6 +30,8 @@ _Version 0.01.0_
 
 ## Encoding Multi-Part Geometries
 
+For multipart geometries, the coordinate index variable shall include a negative integer flagging the start of each new part to the current feature with the exception of the first part. The variable shall include an attribute named `multipart_break_value` to indicate the value of the flag.
+
 ## Polygon Encoding Considerations
 
 The ecosystem of polygon specifications and software implementations of those specifications varies in how polygons are encoded. For example, some specifications require the last node of a polygon to be equivalent to the first as in the triangle described by the four nodes (0 0, 2 0, 1 2, 0 0), whereas others can represent a triangle with only three nodes as in (0 0, 2 0, 1 2).  In general, we recommend following conventions described in [ [OGC_SFA] ](#ogc_sfa), which define a polygon as follows:
