@@ -65,6 +65,8 @@ The last node in the coordinates of each polygon ring may or may not be equivale
 
 ## Multiple Geometry Abstractions (Point and Polygon) In a Single Group
 
+## Adding a Coordinate Reference System (CRS)
+
 ## Associating Geometries with Data Variables
 
 ## Reference Implementations
