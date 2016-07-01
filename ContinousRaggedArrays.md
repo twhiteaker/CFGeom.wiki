@@ -71,3 +71,25 @@ var1 would have {{2, 5, 6},{ 7, 10, 12}}
 which is the stop index (1 past the last index) for each vlen chunk.
 var2 would have {12.0, 17.0, 14.0, 9.0, 3.0, 5.0, 8.0, 2.0, 16.0, 15.0, 7.0, 1.0}
 ```
+
+## String Example
+
+This example shows how to store names of some dwarf planets: Pluto, Ceres, Eris, Haumea, and Makemake.
+
+```js
+netcdf dwarf_planets {
+dimensions:
+	dwarf_planet = 5 ;  // number of dwarf planets described in this file
+	total_string_len = 28 ;  // sum of characters across all planet names
+variables:
+	char dwarf_planet_name(total_string_len) ;
+		dwarf_planet_name:stop_encoding = "cra" ;  // "cra" or "vlen"
+	int dwarf_planet_name_stop(dwarf_planet) ;
+		dwarf_planet_name_stop:contiguous_ragged_dimension = "total_string_len" ;
+data:
+
+ dwarf_planet_name = "PlutoCeresErisHaumeaMakemake" ;
+
+ dwarf_planet_name_stop = 5, 10, 14, 20, 28 ;
+}
+```
