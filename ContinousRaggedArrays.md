@@ -7,6 +7,7 @@ Use cases:
 * The ugrid proposal currently being developed includes a custom system for vlen arrays.
 * The Simple Geometries proposal currently being developed includes a custom system for vlen arrays. A given geometry may have a few nodes or 10's of 1000's.
 * Discrete Sampling Geometry. This would be an alternative to the current system for Contiguous Ragged Arrays.
+
 Rationale: 
 
 In all of the use cases, a standard NetCDF 3.0 system for vlen dimensions and arrays would offer a much more compact, appropriate, and standard data structure for the vlen data. It would be a general solution to the use cases above and a wide variety of other use cases. It would allow the CF 1.0 standard to avoid having different systems for ragged arrays in different sections of the standard.
@@ -20,13 +21,17 @@ Since vlen dimensions/arrays are in NetCDF-4 files and will presumably be in CF 
 
 ```
 dimension 
-timeseries=?;
-obs=?;
+timeseries=2;
+obs=7;
 int timeseries_stop(timeseries);
 :contiguous_ragged_dimension = "obs" ;
 double polyLat(obs);
 double polyLon(obs);
 ```
+Sample values are:
+timeseries_stop = {3, 7}; //the first timeseries has 3 values; the second has 4
+polyLat = {22.1, 22.2, 22.3, 37.1, 37.2, 37.3, 37.4};
+polyLon = {-141.1, -141.2, -141.3, 98.1, 98.2, 98.3, 98.4};
 
 The variable names are not relevant to this proposal.
 
@@ -80,12 +85,12 @@ This example shows how to store names of some dwarf planets: Pluto, Ceres, Eris,
 netcdf dwarf_planets {
 dimensions:
 	dwarf_planet = 5 ;  // number of dwarf planets described in this file
-	total_string_len = 28 ;  // sum of characters across all planet names
+	dwarf_planet_chars = 28 ;  // total number of characters for all planet names
 variables:
-	char dwarf_planet_name(total_string_len) ;
-		dwarf_planet_name:stop_encoding = "cra" ;  // "cra" or "vlen"
+	char dwarf_planet_name(dwarf_planet_chars) ;
+		dwarf_planet_name:stop_encoding = "cra" ;  // "cra" or "vlen". Should this be part of the spec?
 	int dwarf_planet_name_stop(dwarf_planet) ;
-		dwarf_planet_name_stop:contiguous_ragged_dimension = "total_string_len" ;
+		dwarf_planet_name_stop:contiguous_ragged_dimension = "dwarf_planet_chars" ;
 data:
 
  dwarf_planet_name = "PlutoCeresErisHaumeaMakemake" ;
