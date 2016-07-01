@@ -27,12 +27,12 @@ int timeseries_stop(timeseries);
 :contiguous_ragged_dimension = "obs" ;
 double polyLat(obs);
 double polyLon(obs);
-```
+
 Sample values are:
 timeseries_stop = {3, 7}; //the first timeseries has 3 values; the second has 4
 polyLat = {22.1, 22.2, 22.3, 37.1, 37.2, 37.3, 37.4};
 polyLon = {-141.1, -141.2, -141.3, 98.1, 98.2, 98.3, 98.4};
-
+```
 The variable names are not relevant to this proposal.
 
 The attribute "contiguous_ragged_dimension" and its value (the name of a dimension) are the key to this proposal. A variable with this attribute MUST be an integer type (byte, short, or int) and may be a scalar or multidimensional.
