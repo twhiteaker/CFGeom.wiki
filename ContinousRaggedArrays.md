@@ -21,10 +21,10 @@ Since vlen dimensions/arrays are in NetCDF-4 files and will presumably be in CF 
 
 ```
 dimension 
-timeseries=2;
-obs=7;
+  timeseries=2;
+  obs=7;
 int timeseries_stop(timeseries);
-:contiguous_ragged_dimension = "obs" ;
+  :contiguous_ragged_dimension = "obs" ;
 double polyLat(obs);
 double polyLon(obs);
 
