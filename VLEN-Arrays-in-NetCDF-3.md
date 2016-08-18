@@ -20,13 +20,14 @@ Since VLEN dimensions/arrays are in NetCDF-4 files and will presumably be in CF 
 ## Sample CDL showing 2 variables (polyLat and polyLon) that share the same VLEN dimension
 
 ```
-dimension 
-  timeseries=2;
-  obs=7;
-int timeseries_stop(timeseries);
-  :contiguous_ragged_dimension = "obs" ;
-double polyLat(obs);
-double polyLon(obs);
+dimensions:
+    timeseries = 2 ;
+    obs = 7 ;
+variables:
+    int timeseries_stop(timeseries) ;
+    timeseries_stop:contiguous_ragged_dimension = "obs" ;
+    double polyLat(obs) ;
+    double polyLon(obs) ;
 
 Sample values are:
 timeseries_stop = {3, 7}; //the first timeseries has 3 values; the second has 4
