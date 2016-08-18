@@ -102,7 +102,6 @@ dimensions:
 	dwarf_planet_chars = 28 ;  // total number of characters for all planet names
 variables:
 	char dwarf_planet_name(dwarf_planet_chars) ;
-		dwarf_planet_name:stop_encoding = "cra" ;  // "cra" or "vlen". Should this be part of the spec?
 	int dwarf_planet_name_stop(dwarf_planet) ;
 		dwarf_planet_name_stop:contiguous_ragged_dimension = "dwarf_planet_chars" ;
 data:
