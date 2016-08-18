@@ -5,7 +5,7 @@ This is a general system for vlen dimensions and arrays that is very similar to 
 Use cases:
 
 * The ugrid proposal currently being developed includes a custom system for vlen arrays.
-* The Simple Geometries proposal currently being developed includes a custom system for vlen arrays. A given geometry may have a few nodes or 10's of 1000's.
+* The Simple Geometries proposal currently being developed includes a custom system for vlen arrays. A given geometry may have a few nodes or 10's or 1000's.
 * Discrete Sampling Geometry. This would be an alternative to the current system for Contiguous Ragged Arrays.
 
 Rationale: 
@@ -37,11 +37,11 @@ The variable names are not relevant to this proposal.
 
 The attribute "contiguous_ragged_dimension" and its value (the name of a dimension) are the key to this proposal. A variable with this attribute MUST be an integer type (byte, short, or int) and may be a scalar or multidimensional.
 
-Any variable that uses that named dimension is to be interpreted using the information encoded in timeseries_stop (in this case, the stop index for each timeseries feature) in variable that has the "contiguous_ragged_dimension" for that dimension. [The DSG CRA system encodes the length of each feature. By storing the stop index of each feature instead, we can make each vlen chunk randomly accessible.]
+Any variable that uses that named dimension is to be interpreted using the information encoded in timeseries_stop (in this case, the stop index for each timeseries feature). [The DSG CRA system encodes the length of each feature. By storing the stop index of each feature instead, we can make each vlen chunk randomly accessible.]
 More than one variable in a file can have a "contiguous_ragged_dimension" attribute, but each such attribute must have a different value.
 
 If a variable with "contiguous_ragged_dimension" is a multidimensional variable, then you treat it as a 1-dimensional array by looking at all the dimension permutations in row-major order. (See the example below.)
-This gives us a system in CF 1.0/netcdf-3 to parallel vlen dimensions/arrays in CF 2.0/netcdf-4.
+This gives us a system in CF 1.x/netcdf-3 to parallel vlen dimensions/arrays in CF 2.0/netcdf-4.
 The approach described here works when the vlen dimension is the rightmost dimension. It is possible to chain these structures to have the vlen dimension in a different location or have a variable with multiple vlen dimensions.
 
 ## A complete multidimensional example
@@ -68,9 +68,22 @@ or stated another way:
 [1,1,2]=15.0
 [1,2,0]=7.0
 [1,2,1]=1.0
-then
-
-The CDL for the file is: dimensions: dimA = 2; dimB = 3; dimC = 12; int var1(dimA, dimB); :contiguous_ragged_dimension = "dimC" ; double var2(dimC);
+then the CDL for the file is: 
+```
+```js
+dimensions:
+    dimA = 2 ;
+    dimB = 3 ;
+    dimC = 12 ;
+variables:
+    int var1(dimA, dimB) ;
+        var1:contiguous_ragged_dimension = "dimC" ;
+    double var2(dimC);
+data:
+ var1 = 2, 5, 6, 7, 10, 12 ;
+ var2 = 12.0, 17.0, 14.0, 9.0, 3.0, 5.0, 8.0, 2.0, 16.0, 15.0, 7.0, 1.0 ;
+```
+```
 The size of each of the vlen sub arrays is {{2, 3, 1},{ 1, 3, 2}}
 var1 would have {{2, 5, 6},{ 7, 10, 12}}
 which is the stop index (1 past the last index) for each vlen chunk.
@@ -92,9 +105,7 @@ variables:
 	int dwarf_planet_name_stop(dwarf_planet) ;
 		dwarf_planet_name_stop:contiguous_ragged_dimension = "dwarf_planet_chars" ;
 data:
-
  dwarf_planet_name = "PlutoCeresErisHaumeaMakemake" ;
-
  dwarf_planet_name_stop = 5, 10, 14, 20, 28 ;
 }
 ```
