@@ -1,4 +1,4 @@
-# A Proposal for Variable Length (VLen, AKA Ragged) Dimensions and Arrays in NetCDF 3.0.
+# A Proposal for Variable Length (VLEN, AKA Ragged) Dimensions and Arrays in NetCDF 3.0.
 
 This is a general system for VLEN dimensions and arrays that is very similar to the Discrete Sampling Geometry (DSG) Contiguous Ragged Array (CRA) system.
 
