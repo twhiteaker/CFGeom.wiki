@@ -10,6 +10,8 @@ Deciding on what geometry types are important for CF users will greatly influenc
 
 Driven by the possibility that different features will require different numbers of coordinates to describe their geometries, all of the approaches we've considered take advantage of variable length (VLEN) arrays in enhanced netCDF-4. To support netCDF-3, this required us to create a [VLEN approach for netCDF-3](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3). 
 
+
+
 ## Simple Geometry Approaches
 
 
@@ -18,3 +20,10 @@ Driven by the possibility that different features will require different numbers
 
 ### With Additional WKT Types in Scope
 
+## Summary of Questions for the CF Community
+
+1. Is our VLEN netCDF-3 approach acceptable?
+2. Is a scope of [multi]point|line|polygon + ellipses enough, or should we accommodate all WKT types?
+3. If we plan to support all WKT types, do you prefer the WKB-like or the WKT approach?
+
+Thank you very much for considering our ideas and helping us with your valuable feedback!
