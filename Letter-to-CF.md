@@ -8,9 +8,22 @@ Deciding on what geometry types are important for CF users will greatly influenc
 
 ## VLEN in netCDF-3
 
-Driven by the possibility that different features will require different numbers of coordinates to describe their geometries, all of the approaches we've considered take advantage of variable length (VLEN) arrays in enhanced netCDF-4. To support netCDF-3, this required us to create a [VLEN approach for netCDF-3](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3). 
+Driven by the possibility that different features will require different numbers of coordinates to describe their geometries, all of the approaches we've considered take advantage of variable length (VLEN) arrays in enhanced netCDF-4. To support netCDF-3, this required us to create a [VLEN approach for netCDF-3](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3). Inspired by CF continuous ragged arrays (CRA), our approach drops the CRA `count` variable in favor of a `stop` variable that stores the stop index for each geometry within an array of geometry coordinates, thus allowing each geometry to be randomly accessible. The `stop` variable includes a `contiguous_ragged_dimension` attribute whose value is the name of the dimension for which stop indices apply (similar to the CRA `sample_dimension` attribute).  An example showing how strings can be stored with this approach is shown below.
 
-
+```js
+netcdf dwarf_planets {
+dimensions:
+	dwarf_planet = 5 ;  // number of dwarf planets described in this file
+	dwarf_planet_chars = 28 ;  // total number of characters for all planet names
+variables:
+	char dwarf_planet_name(dwarf_planet_chars) ;
+	int dwarf_planet_name_stop(dwarf_planet) ;
+		dwarf_planet_name_stop:contiguous_ragged_dimension = "dwarf_planet_chars" ;
+data:
+ dwarf_planet_name = "PlutoCeresErisHaumeaMakemake" ;
+ dwarf_planet_name_stop = 5, 10, 14, 20, 28 ;
+}
+```
 
 ## Simple Geometry Approaches
 
