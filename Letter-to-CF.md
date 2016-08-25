@@ -71,9 +71,66 @@ data:
 }
 ```
 
+You'll find additional examples on our [wiki](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/Examples---VLen-Ragged-Arrays). 
+
+If more WKT types such as compound curves were to be included, the additional flags that would be required begins to make this approach a bit cumbersome for our taste. Thus using this approach hinges upon restricting our scope to primitives and multipart geometries. 
+
 ### With Additional WKT Types in Scope
 
+If the goal is to support all WKT types, then we suggest adopting the WKT approach. One option might be to store well-known binary (WKB) directly, though this isn't very friendly to FORTRAN or netCDF-3.  Therefore, we suggest either storing WKT as a string or mimicking WKB with a float or double coordinate variable.
 
+Storing WKT as a string would have the benefit of being human readable. NetCDF software developers could also take advantage of existing WKT parsers in Java and Python (though we haven't vetted the capabilities of such parsers) instead of writing their own. However, the inefficiency of WKT strings could become a problem for storing, e.g., all 2.7 million catchments within the National Hydrography Dataset.
+
+An example using WKT for a multipolygon with two polygons is shown below.
+
+```js
+netcdf wkt_example {
+dimensions:
+    geom = 1 ;
+    wkt_chars = 81 ;
+variables:
+    char wkt(wkt_chars) ;
+    int wkt_stop(geom) ;
+        wkt_stop:contiguous_ragged_dimension = "wkt_chars" ;
+data:
+ wkt = "MULTIPOLYGON (((30 20, 45 40, 10 40, 30 20)), ((15 5, 40 10, 10 20, 5 10, 15 5)))" ;
+ wkt_stop = 81 ;
+}
+```
+
+A more efficient approach would be to store coordinate values and WKB flags in a float or double coordinate variable. (See [this page](http://edndoc.esri.com/arcsde/9.1/general_topics/wkb_representation.htm) for WKB flags and an example.) However, this WKB-like approach is much less human readable. It may also require a custom parser to be written, though one could write the sequence of values for a given geometry to WKB and then utilize an existing WKB parser. 
+
+Below is the same multipolygon with two polygons example using the WKB-like approach. 
+
+```js
+netcdf multipolygon_wkb_style {
+dimensions:
+    geom = 1 ;
+    wkb_node = 26 ;
+variables:
+    int crs() ;
+    int wkb(wkb_node) ;
+    int wkb_stop(geom) ;
+        wkb_stop:contiguous_ragged_dimension = "wkb_node" ;
+data:
+
+ wkb = 6, 2, 3, 1, 4, 30, 20, 45, 40, 10, 40, 30, 20, 3, 1, 5, 15, 5, 40, 10, 10, 20, 5, 10, 15, 5 ;
+
+ wkb_stop = 26 ;
+}
+```
+
+The wkb values explained:
+6 - I am a multipolygon  
+2 - I have two polygons  
+3 - Polygon-1 says I am a polygon  
+1 - I have one ring  
+4 - My ring has four points  
+30, 20, 45, 40, 10, 40, 30, 20 - first polygon's coordinates  
+3 - Polygon-2 says I am a polygon  
+1 - I have one ring  
+5 - My ring has five points  
+15, 5, 40, 10, 10, 20, 5, 10, 15, 5 - second polygon's coordinates  
 
 ## Summary of Questions for the CF Community
 
