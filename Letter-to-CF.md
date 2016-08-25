@@ -8,7 +8,7 @@ Deciding on what geometry types are important for CF users will greatly influenc
 
 ## VLEN in netCDF-3
 
-Driven by the possibility that different features will require different numbers of coordinates to describe their geometries, all of the approaches we've considered take advantage of variable length (VLEN) arrays in enhanced netCDF-4. To support netCDF-3, this required us to create a [VLEN approach for netCDF-3](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3). Inspired by CF continuous ragged arrays (CRA), our approach drops the CRA `count` variable in favor of a `stop` variable that stores the stop index for each geometry within an array of geometry coordinates, thus allowing each geometry to be randomly accessible. The `stop` variable includes a `contiguous_ragged_dimension` attribute whose value is the name of the dimension for which stop indices apply (similar to the CRA `sample_dimension` attribute).  An example showing how strings can be stored with this approach is shown below.
+Driven by the possibility that different features will require different numbers of coordinates to describe their geometries, all of the approaches we've considered take advantage of variable length (VLEN) arrays in enhanced netCDF-4. To support netCDF-3, this required us to create a [VLEN approach for netCDF-3](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3). Inspired by CF continuous ragged arrays (CRA), our approach drops the CRA **count** variable in favor of a **stop** variable that stores the stop index for each geometry within an array of geometry coordinates, thus allowing each geometry to be randomly accessible. The **stop** variable includes a `contiguous_ragged_dimension` attribute whose value is the name of the dimension for which stop indices apply (similar to the CRA `sample_dimension` attribute).  An example showing how strings can be stored with this approach is shown below.
 
 ```js
 netcdf dwarf_planets {
@@ -24,14 +24,56 @@ data:
  dwarf_planet_name_stop = 5, 10, 14, 20, 28 ;
 }
 ```
+See our [wiki page on GitHub](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3) for more details and more complex examples.
 
 ## Simple Geometry Approaches
 
-
 ### With Only WKT Primitives and Multipart Geometries in Scope
 
+With this narrower scope, we propose a CF-like solution including a VLEN **coordinate_index** variable which identifies the indices of geometry coordinates in separate coordinate arrays. The **coordinate_index** variable includes a `coordinates` attribute which stores the names of the coordinate variables and a `geom_type` attribute to indicate the geometry type.
+
+For multipart geometries, the coordinate index variable shall include a negative integer flagging the start of each new part to the current feature with the exception of the first part. The variable shall include an attribute named `multipart_break_value` to indicate the value of the flag.
+
+For polygon geometries with holes, the coordinate index values shall include a negative integer flagging the start of each hole. In this case, the variable shall include a `hole_break_value` attribute to indicate the flag value.
+
+Other attributes on the coordinate index variable describe clockwise or anticlockwise node order for polygons and polygon closure convention. For additional details, see the [wiki](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki).  With these concepts defined, an example for multipolygons with holes is shown below.  You can copy the WKT description below into [Wicket](https://arthur-e.github.io/Wicket/sandbox-gmaps3.html) if you'd like to see what the geometry in this example looks like.
+
+Well-Known Text (WKT): ```MULTIPOLYGON(((0 0, 20 0, 20 20, 0 20, 0 0), (1 1, 10 5, 19 1, 1 1), (5 15, 7 19, 9 15, 5 15), (11 15, 13 19, 15 15, 11 15)), ((5 25, 9 25, 7 29, 5 25)), ((11 25, 15 25, 13 29, 11 25)))```
+
+Common Data Language (CDL):
+```js
+netcdf multipolygon_example {
+types:
+  int64(*) geom_VLType ;
+dimensions:
+  node = 25 ;
+  geom = 1 ;
+variables:
+  geom_VLType coordinate_index(geom) ;
+    string coordinate_index:geom_type = "multipolygon" ;
+    string coordinate_index:coordinates = "x y" ;
+    coordinate_index:multipart_break_value = -1 ;
+    coordinate_index:hole_break_value = -2 ;
+    string coordinate_index:outer_ring_order = "anticlockwise" ;
+    string coordinate_index:closure_convention = "last_node_equals_first" ;
+  double x(node) ;
+  double y(node) ;
+data:
+
+ coordinate_index = 
+    {0, 1, 2, 3, 4, -2, 5, 6, 7, 8, -2, 9, 10, 11, 12, -2, 13, 14, 15, 16, -1, 17, 18, 19, 20, -1, 21, 22, 23, 24} ;
+
+ x = 0, 20, 20, 0, 0, 1, 10, 19, 1, 5, 7, 9, 5, 11, 13, 15, 11, 5, 9, 7, 5, 
+    11, 15, 13, 11 ;
+
+ y = 0, 0, 20, 20, 0, 1, 5, 1, 1, 15, 19, 15, 15, 15, 19, 15, 15, 25, 25, 29, 
+    25, 25, 25, 29, 25 ;
+}
+```
 
 ### With Additional WKT Types in Scope
+
+
 
 ## Summary of Questions for the CF Community
 
