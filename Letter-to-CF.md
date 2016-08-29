@@ -21,7 +21,7 @@ Other attributes on the coordinate index variable describe clockwise or anticloc
 
 Well-Known Text (WKT): ```MULTIPOLYGON(((0 0, 20 0, 20 20, 0 20, 0 0), (1 1, 10 5, 19 1, 1 1), (5 15, 7 19, 9 15, 5 15), (11 15, 13 19, 15 15, 11 15)), ((5 25, 9 25, 7 29, 5 25)), ((11 25, 15 25, 13 29, 11 25)))```
 
-Common Data Language (CDL) for netCDF4 VLEN Arrays:
+Common Data Language (CDL) for netCDF-4 VLEN Arrays:
 ```js
 netcdf multipolygon_example {
 types:
@@ -52,7 +52,7 @@ data:
 
 You'll find additional examples for VLEN geometry storage on our [wiki](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/Examples---VLen-Ragged-Arrays). 
 
-## Variable Length (VLEN) Arrays
+## Variable Length (VLEN) Arrays in NetCDF-3
 
 To support netCDF-3, we created a [VLEN approach for netCDF-3](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3). Inspired by CF continuous ragged arrays (CRAs), our approach drops the CRA **count** variable in favor of a **stop** variable that stores the stop index for each geometry within an array of geometry coordinates. This improves random accessibility of the CRA "elements" avoiding the need to sum counts preceding the target element index. The **stop** variable includes a `contiguous_ragged_dimension` attribute whose value is the name of the dimension for which stop indices apply (similar to the CRA `sample_dimension` attribute). An example showing how strings can be stored with this approach is shown below.
 
