@@ -72,7 +72,35 @@ data:
 }
 ```
 
-For the above geometry example, the VLEN ``coordinate_index`` netCDF-4 array is replaced by a netCDF-3 CRA. The CRA method could of course be used in place of VLEN in netCDF-4. See our [wiki page on GitHub](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3) for more details and examples.
+For the above geometry example, the VLEN ``coordinate_index`` netCDF-4 array is replaced by a netCDF-3 CRA. 
+
+```js
+netcdf multipolygon_example {
+dimensions:
+    node = 25 ;
+    indices = 30;
+    geom = 1 ;
+variables:
+  int coordinate_index(indices) ;
+      coordinate_index:geom_type = "multipolygon" ;
+      coordinate_index:coordinates = "x y" ;
+      coordinate_index:multipart_break_value = -1 ;
+      coordinate_index:hole_break_value = -2 ;
+      coordinate_index:outer_ring_order = "anticlockwise" ;
+      coordinate_index:closure_convention = "last_node_equals_first" ;
+  int coordinate_index_stop(geom) ;
+      coordinate_index_stop:contiguous_ragged_dimension = "indices" ;
+  double x(node) ;
+  double y(node) ;
+data:
+ coordinate_index = 0, 1, 2, 3, 4, -2, 5, 6, 7, 8, -2, 9, 10, 11, 12, -2, 13, 14, 15, 16, -1, 17, 18, 19, 20, -1, 21, 22, 23, 24 ;
+ coordinate_index_stop = 30 ;
+ x = 0, 20, 20, 0, 0, 1, 10, 19, 1, 5, 7, 9, 5, 11, 13, 15, 11, 5, 9, 7, 5, 11, 15, 13, 11 ;
+ y = 0, 0, 20, 20, 0, 1, 5, 1, 1, 15, 19, 15, 15, 15, 19, 15, 15, 25, 25, 29, 25, 25, 25, 29, 25 ;
+}
+```
+
+The CRA method could of course be used in place of VLEN in netCDF-4. See our [wiki page on GitHub](https://github.com/bekozi/netCDF-CF-simple-geometry/wiki/VLEN-Arrays-in-NetCDF-3) for more details and examples.
 
 ## Questions for the CF Community
 
