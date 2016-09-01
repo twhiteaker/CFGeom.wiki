@@ -1,9 +1,9 @@
-As part of an EarthCube project for [advancing netCDF-CF](http://earthcube.org/group/advancing-netcdf-cf), we are developing an approach to represent simple geometries in enhanced netCDF-4 with a variable length array backport for netCDF-3. Simple geometries may be used to associate stream discharge with river lines or surface runoff with watershed polygons for example. We've drafted an initial approach and reference implementation on GitHub [netCDF-CF-simple-geometry project](https://github.com/bekozi/netCDF-CF-simple-geometry) and would greatly appreciate feedback from the CF community. We'd like to make sure our scope is appropriate and our approach is acceptable.
+As part of an EarthCube project for [advancing netCDF-CF](http://earthcube.org/group/advancing-netcdf-cf), we are developing an approach to represent simple geometries in enhanced netCDF-4 with a variable length array backport for netCDF-3. Simple geometries, for example, may be used to associate stream discharge with river lines or surface runoff with watershed polygons. We've drafted an initial approach and reference implementation on GitHub [netCDF-CF-simple-geometry project](https://github.com/bekozi/netCDF-CF-simple-geometry) and would greatly appreciate feedback from the CF community. We'd like to make sure our scope is appropriate and our approach is acceptable.
 
 ## Scope
 
 * The result of this effort will be a standard that the CF timeSeries feature type could use to specify spatial coordinates (define a simple geometry) for a timeSeries variable.  
-* For those familiar with [WKT geometry types](https://en.wikipedia.org/wiki/Well-known_text), we will include Point, LineString, Polygon, Multipoint, MultiLineString, and MultiPolygon (WKT primitives and multipart geometries). 
+* For those familiar with the [OGC WKT standard geometry types](https://en.wikipedia.org/wiki/Well-known_text), we will include Point, LineString, Polygon, Multipoint, MultiLineString, and MultiPolygon (WKT primitives and multipart geometries). 
 
 We anticipate that the six chosen geometry types will cover the needs of most people generating netCDF data. These types also align with other geospatial data formats such as GeoJSON and ESRI Shapefile. If our approach is well received by the CF community, we may later adapt it to include parametric shapes such as circles and ellipses.
 
@@ -13,7 +13,7 @@ Driven by the possibility that different features will require different numbers
 
 In our approach, a VLEN **coordinate_index** variable which identifies the indices of geometry coordinates in separate coordinate arrays. The **coordinate_index** variable includes a `coordinates` attribute which stores the names of the coordinate variables and a `geom_type` attribute to indicate the geometry type.
 
-For multipart geometries, the coordinate index variable includes a negative integer flagging the start of each new part to the current feature with the exception of the first part. The variable shall include an attribute named `multipart_break_value` to indicate the flag's value.
+For multipart geometries, the coordinate index variable may include a negative integer flag(s) indicating the start of each new geometry "part" for the current feature. The first geometry part is not preceded by the negative integer flag. The variable shall include an attribute named `multipart_break_value` identifying the flag's value.
 
 For polygon geometries with holes (also called "interiors"), the coordinate index values shall include a negative integer flagging the start of each hole. In this case, the variable shall include a `hole_break_value` attribute to indicate the flag value.
 
