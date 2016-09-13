@@ -48,10 +48,10 @@ Nodes within a polygon exterior or interior boundary (also known as a ring) are 
 We recommend that the polygon node order be specified by the attribute `outer_ring_order` which is assigned to the coordinate index variable for the polygon geometry. The values currently defined for `outer_ring_order` are: 
 
 `anticlockwise`  
-Node order for the outer polygon ring is anticlockwise.
+Node order for the outer polygon ring is anticlockwise. Node order of any inner polygon rings is clockwise.
 
 `clockwise`  
-Node order for the outer polygon ring is clockwise.
+Node order for the outer polygon ring is clockwise. Node order of any inner polygon rings is anticlockwise.
 
 ### First and Last Node Equivalence
 
