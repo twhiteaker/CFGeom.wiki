@@ -109,3 +109,42 @@ data:
  dwarf_planet_name_stop = 5, 10, 14, 20, 28 ;
 }
 ```
+
+## Multipolygon Example
+
+This example shows how to store three multipolygons following the conventions for simple geometries proposed in this GitHub project. You can visualize these geometries using [Wicket](https://arthur-e.github.io/Wicket/sandbox-gmaps3.html).
+
+Geometry 1: Multipolygon with three parts and three holes. There are 25 nodes with 30 indices required.  
+Well-Known Text (WKT): ```MULTIPOLYGON(((0 0, 20 0, 20 20, 0 20, 0 0), (1 1, 10 5, 19 1, 1 1), (5 15, 7 19, 9 15, 5 15), (11 15, 13 19, 15 15, 11 15)), ((5 25, 9 25, 7 29, 5 25)), ((11 25, 15 25, 13 29, 11 25)))```
+
+Geometry 2: Multipolygon with two parts and one hole. There are 14 nodes with 16 indices required.  
+Well-Known Text (WKT): ```MULTIPOLYGON (((-40 -40, -20 -45, -45 -30, -40 -40)), ((-20 -35, -10 -30, -10 -10, -30 -5, -45 -20, -20 -35), (-30 -20, -20 -15, -20 -25, -30 -20)))```
+
+Geometry 3: Multipolygon with two parts. There are 8 nodes with 9 indices required.  
+Well-Known Text (WKT): ```MULTIPOLYGON (((30 20, 45 40, 10 40, 30 20)), ((25 5, 50 10, 30 15, 25 5)))```
+
+```js
+netcdf multipolygon_example {
+dimensions:
+    node = 47 ;
+    indices = 55 ;
+    geom = 3 ;
+variables:
+  int coordinate_index(indices) ;
+      coordinate_index:geom_type = "multipolygon" ;
+      coordinate_index:coordinates = "x y" ;
+      coordinate_index:multipart_break_value = -1 ;
+      coordinate_index:hole_break_value = -2 ;
+      coordinate_index:outer_ring_order = "anticlockwise" ;
+      coordinate_index:closure_convention = "last_node_equals_first" ;
+  int coordinate_index_stop(geom) ;
+      coordinate_index_stop:contiguous_ragged_dimension = "indices" ;
+  double x(node) ;
+  double y(node) ;
+data:
+coordinate_index = 0, 1, 2, 3, 4, -2, 5, 6, 7, 8, -2, 9, 10, 11, 12, -2, 13, 14, 15, 16, -1, 17, 18, 19, 20, -1, 21, 22, 23, 24, 25, 26, 27, 28, -1, 29, 30, 31, 32, 33, 34, -2, 35, 36, 37, 38, 39, 40, 41, 42, -1, 43, 44, 45, 46 ;
+coordinate_index_stop = 30, 46, 55 ;
+x = 0, 20, 20, 0, 0, 1, 10, 19, 1, 5, 7, 9, 5, 11, 13, 15, 11, 5, 9, 7, 5, 11, 15, 13, 11, -40, -20, -45, -40, -20, -10, -10, -30, -45, -20, -30, -20, -20, -30, 30, 45, 10, 30, 25, 50, 30, 25 ;
+y = 0, 0, 20, 20, 0, 1, 5, 1, 1, 15, 19, 15, 15, 15, 19, 15, 15, 25, 25, 29, 25, 25, 25, 29, 25, -40, -45, -30, -40, -35, -30, -10, -5, -20, -35, -20, -15, -25, -20, 20, 40, 40, 20, 5, 10, 15, 5 ;
+}
+```
