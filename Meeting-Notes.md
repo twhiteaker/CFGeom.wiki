@@ -1,0 +1,1 @@
+* 2016-10-20 General Strategy Call [(Notes)](https://docs.google.com/document/d/1_54Crc4vZMlEbb_baYEpPSL-Wn2ZP8cMNDkJKtrsWHk/edit)
