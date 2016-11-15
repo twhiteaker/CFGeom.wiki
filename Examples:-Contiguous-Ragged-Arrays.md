@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2016-11-10 19:58:26   
+Created 2016-11-15 12:56:54   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -27,9 +27,6 @@ variables:
 
 // global attributes:
 		:Conventions = "CF-1.7" ;
-		:featureType = "timeSeries" ;
-		:cdm_data_type = "Station" ;
-		:standard_name_vocabulary = "CF-1.7" ;
 data:
 
  lat = 10 ;
@@ -53,12 +50,12 @@ dimensions:
 	name_strlen = 1 ;
 	coordinates = 3 ;
 variables:
-	float coordinate_index(coordinate_index) ;
+	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "index for coordinates and geometry break values" ;
 		coordinate_index:coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1. ;
+		coordinate_index:multipart_break_value = -1 ;
 		coordinate_index:geom_type = "multiline" ;
-	float coordinate_index_stop(instance) ;
+	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	char instance_name(instance, name_strlen) ;
@@ -75,8 +72,6 @@ variables:
 // global attributes:
 		:cdm_data_type = "line" ;
 		:Conventions = "CF-1.8" ;
-		:featureType = "timeSeries" ;
-		:standard_name_vocabulary = "CF-1.8" ;
 data:
 
  coordinate_index = 1, 2, 3 ;
@@ -104,15 +99,15 @@ dimensions:
 	name_strlen = 1 ;
 	coordinates = 5 ;
 variables:
-	float coordinate_index(coordinate_index) ;
+	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "index for coordinates and geometry break values" ;
 		coordinate_index:coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1. ;
-		coordinate_index:hole_break_value = -2. ;
+		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "anticlockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
-	float coordinate_index_stop(instance) ;
+	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	char instance_name(instance, name_strlen) ;
@@ -127,10 +122,7 @@ variables:
 		y:standard_name = "geometry y node" ;
 
 // global attributes:
-		:cdm_data_type = "polygon" ;
 		:Conventions = "CF-1.8" ;
-		:featureType = "timeSeries" ;
-		:standard_name_vocabulary = "CF-1.8" ;
 data:
 
  coordinate_index = 1, 2, 3, 4, 5 ;
@@ -173,9 +165,6 @@ variables:
 
 // global attributes:
 		:Conventions = "CF-1.7" ;
-		:featureType = "timeSeries" ;
-		:cdm_data_type = "Station" ;
-		:standard_name_vocabulary = "CF-1.7" ;
 data:
 
  lat = 40, 30, 20, 10 ;
@@ -202,12 +191,12 @@ dimensions:
 	name_strlen = 1 ;
 	coordinates = 7 ;
 variables:
-	float coordinate_index(coordinate_index) ;
+	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "index for coordinates and geometry break values" ;
 		coordinate_index:coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1. ;
+		coordinate_index:multipart_break_value = -1 ;
 		coordinate_index:geom_type = "multiline" ;
-	float coordinate_index_stop(instance) ;
+	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	char instance_name(instance, name_strlen) ;
@@ -224,8 +213,6 @@ variables:
 // global attributes:
 		:cdm_data_type = "line" ;
 		:Conventions = "CF-1.8" ;
-		:featureType = "timeSeries" ;
-		:standard_name_vocabulary = "CF-1.8" ;
 data:
 
  coordinate_index = 1, 2, 3, -1, 4, 5, 6, 7 ;
@@ -253,15 +240,15 @@ dimensions:
 	name_strlen = 1 ;
 	coordinates = 9 ;
 variables:
-	float coordinate_index(coordinate_index) ;
+	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "index for coordinates and geometry break values" ;
 		coordinate_index:coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1. ;
-		coordinate_index:hole_break_value = -2. ;
+		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "anticlockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
-	float coordinate_index_stop(instance) ;
+	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	char instance_name(instance, name_strlen) ;
@@ -276,10 +263,7 @@ variables:
 		y:standard_name = "geometry y node" ;
 
 // global attributes:
-		:cdm_data_type = "polygon" ;
 		:Conventions = "CF-1.8" ;
-		:featureType = "timeSeries" ;
-		:standard_name_vocabulary = "CF-1.8" ;
 data:
 
  coordinate_index = 1, 2, 3, 4, -1, 5, 6, 7, 8, 9 ;
@@ -307,15 +291,15 @@ dimensions:
 	name_strlen = 1 ;
 	coordinates = 9 ;
 variables:
-	float coordinate_index(coordinate_index) ;
+	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "index for coordinates and geometry break values" ;
 		coordinate_index:coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1. ;
-		coordinate_index:hole_break_value = -2. ;
+		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "anticlockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
-	float coordinate_index_stop(instance) ;
+	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	char instance_name(instance, name_strlen) ;
@@ -330,10 +314,7 @@ variables:
 		y:standard_name = "geometry y node" ;
 
 // global attributes:
-		:cdm_data_type = "polygon" ;
 		:Conventions = "CF-1.8" ;
-		:featureType = "timeSeries" ;
-		:standard_name_vocabulary = "CF-1.8" ;
 data:
 
  coordinate_index = 1, 2, 3, 4, 5, -2, 6, 7, 8, 9 ;
@@ -361,15 +342,15 @@ dimensions:
 	name_strlen = 1 ;
 	coordinates = 14 ;
 variables:
-	float coordinate_index(coordinate_index) ;
+	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "index for coordinates and geometry break values" ;
 		coordinate_index:coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1. ;
-		coordinate_index:hole_break_value = -2. ;
+		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "anticlockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
-	float coordinate_index_stop(instance) ;
+	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	char instance_name(instance, name_strlen) ;
@@ -384,10 +365,7 @@ variables:
 		y:standard_name = "geometry y node" ;
 
 // global attributes:
-		:cdm_data_type = "polygon" ;
 		:Conventions = "CF-1.8" ;
-		:featureType = "timeSeries" ;
-		:standard_name_vocabulary = "CF-1.8" ;
 data:
 
  coordinate_index = 1, 2, 3, 4, 5, 6, -1, 7, 8, 9, 10, -2, 11, 12, 13, 14 ;
@@ -415,15 +393,15 @@ dimensions:
 	name_strlen = 1 ;
 	coordinates = 25 ;
 variables:
-	float coordinate_index(coordinate_index) ;
+	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "index for coordinates and geometry break values" ;
 		coordinate_index:coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1. ;
-		coordinate_index:hole_break_value = -2. ;
+		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "anticlockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
-	float coordinate_index_stop(instance) ;
+	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	char instance_name(instance, name_strlen) ;
@@ -438,10 +416,7 @@ variables:
 		y:standard_name = "geometry y node" ;
 
 // global attributes:
-		:cdm_data_type = "polygon" ;
 		:Conventions = "CF-1.8" ;
-		:featureType = "timeSeries" ;
-		:standard_name_vocabulary = "CF-1.8" ;
 data:
 
  coordinate_index = 1, 2, 3, 4, 5, -2, 6, 7, 8, 9, -2, 10, 11, 12, 13, -1, 
@@ -460,4 +435,3 @@ data:
 }
   
 ```  
-
