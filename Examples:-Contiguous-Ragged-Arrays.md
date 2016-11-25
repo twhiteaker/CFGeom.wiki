@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2016-11-25 06:29:45   
+Created 2016-11-25 07:09:19   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -12,7 +12,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "station_id" ;
 		instance_name:coordinates = "lon lat" ;
 	double lat(instance) ;
@@ -53,7 +52,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
@@ -101,7 +99,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
@@ -150,7 +147,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "station_id" ;
 		instance_name:coordinates = "lon lat" ;
 	double lat(instance) ;
@@ -194,7 +190,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
@@ -242,7 +237,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
@@ -293,7 +287,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
@@ -344,7 +337,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
@@ -395,7 +387,6 @@ dimensions:
 variables:
 	char instance_name(instance, name_strlen) ;
 		instance_name:long_name = "Instance Names" ;
-		instance_name:cf_role = "timeseries_id" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
