@@ -9,7 +9,7 @@ _Version 0.01.0_
 
 ## Terminology
 
- * Continuous Ragged Array
+ * Contiguous Ragged Array
  * Exterior
  * Geometry
  * Geometry Type
@@ -20,11 +20,58 @@ _Version 0.01.0_
  * Single-Part Geometry
  * Start Index
 
+## New Attributes and Standard Names
+
+### For lines and geometries
+**geom_type**
+Options: point, multipolygon, multiline  
+Carried by a coordinate index and indicates the type of geometry present.
+
+**geom_coordinates**  
+Carried by a coordinate index and indicates the x and y variables the index refers to.
+
+**geom_dimension**
+Carried by a coordinate index. Indicates the so-called instance dimension that has the same length as the number of geometries represented by the coordinate index.
+
+**stop_encoding**
+Options: vlen, cra  
+Carried by a coordinate index and indicates the type of encoding used at to terminate each geometry.
+
+**outer_ring_order**
+Options: anticlockwise, clockwise  
+Carried by a coordinate index for polygons only and indicates the ring order used for encoded polygons.
+
+**closure_convention**
+Options: last_node_equals_first, last_node_independent_of_first
+Carried by a coordinate index for polygons only and indicates the convention used to close polygons.
+
+**hole_break_value**
+Carried by a coordinate index for polygons only. Indicates the numerical value used to indicate a hole is the next coordinate ring.
+
+**multipart_break_value**
+Carried by a coordinate index for multilines and multipolygons. Indicates the numerical value used to indicate that the next coordinate ring is an additional polygon in the current geometry.
+
+**contiguous_ragged_dimension**
+Carried by a contiguous ragged array geometry stop variable. Indicates the dimension that should be interpreted with the values in this variable.
+
+**standard_name = "geometry x node"**  
+Also: "geometry y node" and "geometry z node"  
+Carried by variables containing geospatial coordinate information. 
+
+### For extension of the CF timeSeries featureType. (Proposed)
+**featureType = "timeSeries"**
+Allow this attribute to be carried by any variable indicating that it should be interpreted as a timeSeries featureType. 
+
+**standard_name = "instance_id"**
+This proposed new standard name could be used like 'station_id' but is more appropriate for identifying any feature type. 
+
+This proposal adopts all over aspects of the timeSeries feature type such as _cf_role_ for feature identifiers, 
+
 ## Enhanced Data Model (NetCDF 4 Ragged Arrays)
 
  * CDL for Point, LineString, and Polygon + Descriptions
 
-## Legacy Data Model (NetCDF 3 or 4 Continuous Ragged Arrays)
+## Legacy Data Model (NetCDF 3 or 4 Contiguous Ragged Arrays)
 
  * CDL for Point, LineString, and Polygon + Descriptions
 
