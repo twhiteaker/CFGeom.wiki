@@ -1,6 +1,6 @@
 Jonathan and Chris,
 
-Thank you kindly for the replies and apologies for the delay on the response. Please see responses below. Some of the statements may be interpreted as pushing back. We have spent considerable discussion time on this proposal and would like to ensure our approach is understood before modifying and adopting any systemic change. The intention is not be overtly critical! The comments were very useful in introducing some conceptual hangups and will help us moving forward. As usual, looking forward to continued discussion.
+Thank you kindly for the replies and apologies for the delay on the response. Please see responses below. The comments were very useful in introducing some conceptual hangups and will help us moving forward. As usual, looking forward to continued discussion.
 
 > I was asking whether this means that for each *collection* (of points, lines or polygons) there is a *single* timeseries. For instance, in your example of a single geometry composed of several polygons, there is a single number for each time. But that is not the case for weather stations; for each weather station there is a timeseries, and at each time there is a different number (value of temperature, precipitation or whatever) for each weather station. You also write, "The US National Weather Service’s National Water Model (NWM) ... forecasts streamflow rates in about 2.7 million stream segments averaging 2km." The stream network is a MultiLineString geometry, but I don't think there is just one value of streamflow applying to the entire network at any given time; I guess there is a different timeseries for each stream segment. But in my example above, the Atlantic Ocean is a single polygon with a single timeseries for its average temperature, not a different timeseries for each node. Thus I am unclear about the dimensions of the data. In terms of your original example, does the data have dimensions (time,geometry, where geometry=1) or (time,node)?
 
@@ -44,7 +44,7 @@ y = 0, 0, 20, 20, 1, 5, 1, 15, 19, 15, 15, 19, 15, 25, 25, 29, 25, 25, 29,
 
 > where I assume that all polygons are closed. What do you think?
 
-This is not a bad approach and, with some modifications, it could be used. Also, simplicity is in the eye of the beholder! Some comments:
+This is not a bad approach and, with some modifications, it could be used. A few thoughts:
 
 * In regards to "ragged array of ragged arrays", this is solved in our proposal by using multiple coordinate index / geometry variables indicating a "geom/instance" dimension to identify associated data variables. These variables may use their own coordinate vectors or index into shared coordinate vectors. Some more discussion on this when responding to Chris's comments.
 * This approach is more complex, in our opinion, than the indexing approach. In the case of multiple geometries in a single file, it is not clear how these variables are all linked together. The coordinate index variable hosts the attributes necessary for self-description.
