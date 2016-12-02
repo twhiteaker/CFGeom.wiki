@@ -35,7 +35,7 @@ float x(node);
 float y(node);
 number_of_parts=6, 3, 2;
 number_of_nodes=4, 3, 3, 3, 3, 3, 3, 5, 3, 3, 3;
-inout="OIIIOOOIO";
+inout="OIIIOOOOIOO";
 x=0, 20, 20, 0, 1, 10, 19, 5, 7, 9, 11, 13, 15, 5, 9, 7, 11, 15, 13, -40,
 -20, -45, -20, -10, -10, -30, -45, -30, -20, -20, 30, 45, 10, 25, 50, 30;
 y = 0, 0, 20, 20, 1, 5, 1, 15, 19, 15, 15, 19, 15, 25, 25, 29, 25, 25, 29,
@@ -57,8 +57,8 @@ So according to this proposal your CDL would look something like the following. 
 geom=3;
 index=44;
 node=36;
-int stop_of_parts(geom);
-  stop_of_parts:contiguous_ragged_dimension = "index"
+int stop_of_geom(geom);
+  stop_of_geom:contiguous_ragged_dimension = "index"
 int coordinate_index(index);
   coordinate_index:geom_type="multipolygon";
   coordinate_index:geom_coordinates="x y";
@@ -74,7 +74,7 @@ float x(node);
 float y(node);
 stop_of_parts=24, 37, 44;
 coordinate_index=1,2,3,4,-2,5,6,7,-2,8,9,10,-2,11,12,13,-1,14,15,16,-1,17,18,19,
-20,21,22,-2,23,24,25,26,27,-1,28,29,30,
+20,21,22,-1,23,24,25,26,27,-2,28,29,30,
 31,32,33,-1,34,35,36;
 x=0, 20, 20, 0, 1, 10, 19, 5, 7, 9, 11, 13, 15, 5, 9, 7, 11, 15, 13, 
 -40, -20, -45, -20, -10, -10, -30, -45, -30, -20, -20, 
