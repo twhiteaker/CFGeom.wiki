@@ -66,8 +66,10 @@ int coordinate_index(index);
   coordinate_index:stop_encoding="cra";
   coordinate_index:multipart_break_value=-1;
   coordinate_index:hole_break_value=-2;
+  coordinate_index:start_index=1;
   coordinate_index:outer_ring_order="anticlockwise";
   coordinate_index:closure_convention="last_node_equals_first";
+  
 float x(node);
 float y(node);
 stop_of_parts=24, 37, 44;
