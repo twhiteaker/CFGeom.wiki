@@ -80,7 +80,7 @@ Yup, makes your head hurt. No good answer for this. This leads back to the "ragg
 
 Yes, absolutely. Your descriptions of geometry types and collections is correct. `GeometryCollection`s can also be used for the *same* types of geometries - a minor point.
 
-> In the GIS data model, nodes are not shared between geometries, and you are quite right that keeping nodes separate with geometries indexing nto it is an added complication and would not be space-efficient.
+> In the GIS data model, nodes are not shared between geometries, and you are quite right that keeping nodes separate with geometries indexing into it is an added complication and would not be space-efficient.
 
 > However, there is another reason to do it -- it makes it definitive that two (or more) geometries share the exact same node, rather than them being distinct points that happened to be at the same location (Or worse, with FP error and all, two points that are very close)
 
