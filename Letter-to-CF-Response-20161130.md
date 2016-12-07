@@ -4,15 +4,16 @@ Thank you kindly for the replies and apologies for the delay on the response. Pl
 
 > I was asking whether this means that for each *collection* (of points, lines or polygons) there is a *single* timeseries. For instance, in your example of a single geometry composed of several polygons, there is a single number for each time. But that is not the case for weather stations; for each weather station there is a timeseries, and at each time there is a different number (value of temperature, precipitation or whatever) for each weather station. You also write, "The US National Weather Service’s National Water Model (NWM) ... forecasts streamflow rates in about 2.7 million stream segments averaging 2km." The stream network is a MultiLineString geometry, but I don't think there is just one value of streamflow applying to the entire network at any given time; I guess there is a different timeseries for each stream segment. But in my example above, the Atlantic Ocean is a single polygon with a single timeseries for its average temperature, not a different timeseries for each node. Thus I am unclear about the dimensions of the data. In terms of your original example, does the data have dimensions (time,geometry, where geometry=1) or (time,node)?
 
-In sum, we are thinking the dimensions of time-varying data would be `(time, geometry)` where `time` and `geometry` may have arbitrary lengths. Hence, multiple time-varying variables could be associated with each geometry. Chris addressed this in his response.
+Before diving in here, it's critical to define some terminology. A `geometry` is meant to refer to a potentially multipart geometric entity that might otherwise be called a feature. A `geometry` is made up of one or more polygons or lines.  
+That said, we are thinking the dimensions of time-varying data would be `(time, geometry)` where `time` and `geometry` may have arbitrary lengths. Hence, multiple time-varying variables could be associated with each geometry. Chris addressed this in his response.
 
 How geometry data is "exploded" is up to the client-software. The 2.7 million stream segments would likely not be a single MultiLineString geometry. The geometry counts could be 2.7 million Linestrings and 2.7 million Polygons. One could collapse all this geometry data into single multi-geometries, but this would prove unwieldy. Additionally, some of the Linestrings could be discontinuous multilinestring geometries (only requiring one index on the geometry dimension but consisting of two physical linestrings).
 
 > This seems to me to be a crucial difference. In the former case the simple geometry can be regarded as a more complex alternative to cells bounds - the cell has a complicated geometry of nodes and lines, but it's still a single cell. In the latter case you're providing many timeseries in an unstructured geometry, which is what ugrid describes. Which do you have in mind?
 
-In this case, the answer is UGRID (?). This proposal does not contain any mechanism to link a time-varying data variable with a network composed of polygons, points, and lines (a whole hydrologic system for example). UGRID provides some mechanisms for this similar to other CF conventions (data is associated with a grid center point and its bounds for example - or a "face" has a center point in UGRID).
+We intend for this proposal to fit in the Discrete Sampling Geometry timeSeries featureType. So this proposal does not contain any new mechanism to link a time-varying data variable with a network composed of polygons, points, and lines (a whole hydrologic system for example). UGRID provides some mechanisms for this similar to other CF conventions (data is associated with a grid center point and its bounds for example - or a "face" has a center point in UGRID).
 
-It's possible your question is still not being addressed. "Nodes" are used in all geometries. We would never associate data with nodes or the edges between them. Data would always be associated with the geometry, or some might say feature, comprised of nodes.
+It's possible your question is still not being addressed. "Nodes" are used in all geometries. We would never associate time-varying data with nodes or the edges between them. Data would always be associated with the geometry as a whole, or some might say feature, comprised of nodes.
 
 > You propose the index variable in order for the convention to be like ugrid. However this still seems to me to be an unnecessary complexity and use of space if you aren't going to have many shared nodes. I think the case for having another convention, distinct from ugrid, is stronger if it is *unlike* ugrid in this respect, and therefore simpler as well.
 
@@ -57,8 +58,8 @@ So according to this proposal your CDL would look something like the following. 
 geom=3;
 index=44;
 node=36;
-int stop_of_geom(geom);
-  stop_of_geom:contiguous_ragged_dimension = "index"
+int start_of_geom(geom);
+  start_of_geom:contiguous_ragged_dimension = "index"
 int coordinate_index(index);
   coordinate_index:geom_type="multipolygon";
   coordinate_index:geom_coordinates="x y";
@@ -66,16 +67,15 @@ int coordinate_index(index);
   coordinate_index:stop_encoding="cra";
   coordinate_index:multipart_break_value=-1;
   coordinate_index:hole_break_value=-2;
-  coordinate_index:start_index=1;
   coordinate_index:outer_ring_order="anticlockwise";
   coordinate_index:closure_convention="last_node_equals_first";
-  
 float x(node);
 float y(node);
-stop_of_parts=24, 37, 44;
-coordinate_index=1,2,3,4,-2,5,6,7,-2,8,9,10,-2,11,12,13,-1,14,15,16,-1,17,18,19,
-20,21,22,-1,23,24,25,26,27,-2,28,29,30,
-31,32,33,-1,34,35,36;
+
+start_of_geom=24, 37, 44;
+coordinate_index=0,1,2,3,-2,4,5,6,-2,7,8,9,-2,10,11,12,-1,13,14,15,-1,16,17,18,
+19,20,21,-1,22,23,24,25,26,-2,27,28,29,
+30,31,32,-1,33,34,35 ;
 x=0, 20, 20, 0, 1, 10, 19, 5, 7, 9, 11, 13, 15, 5, 9, 7, 11, 15, 13, 
 -40, -20, -45, -20, -10, -10, -30, -45, -30, -20, -20, 
 30, 45, 10, 25, 50, 30;
