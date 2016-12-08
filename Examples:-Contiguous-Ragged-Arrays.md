@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2016-11-25 07:09:19   
+Created 2016-12-07 20:56:08   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -7,11 +7,11 @@ Common Data Language (CDL):
 ```  
 netcdf sample_point {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "station_id" ;
 		instance_name:coordinates = "lon lat" ;
 	double lat(instance) ;
@@ -45,28 +45,29 @@ Common Data Language (CDL):
 ```  
 netcdf sample_linestring {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 	coordinate_index = 3 ;
 	coordinates = 3 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1 ;
-		coordinate_index:geom_type = "multiline" ;
+		coordinate_index:geom_dimension = "instance" ;
+		coordinate_index:start_index = 1 ;
+		coordinate_index:geom_type = "line" ;
 	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
-		x:standard_name = "geometry x node" ;
+		x:standard_name = "longitude" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
-		y:standard_name = "geometry y node" ;
+		y:standard_name = "latitude" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -92,31 +93,31 @@ Common Data Language (CDL):
 ```  
 netcdf sample_polygon {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 	coordinate_index = 5 ;
 	coordinates = 5 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1 ;
-		coordinate_index:hole_break_value = -2 ;
-		coordinate_index:outer_ring_order = "anticlockwise" ;
+		coordinate_index:geom_dimension = "instance" ;
+		coordinate_index:start_index = 1 ;
+		coordinate_index:outer_ring_order = "clockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
-		coordinate_index:geom_type = "multipolygon" ;
+		coordinate_index:geom_type = "polygon" ;
 	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
-		x:standard_name = "geometry x node" ;
+		x:standard_name = "longitude" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
-		y:standard_name = "geometry y node" ;
+		y:standard_name = "latitude" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -142,11 +143,11 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipoint {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 4 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "station_id" ;
 		instance_name:coordinates = "lon lat" ;
 	double lat(instance) ;
@@ -183,17 +184,19 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multilinestring {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 	coordinate_index = 8 ;
 	coordinates = 7 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
+		coordinate_index:geom_dimension = "instance" ;
+		coordinate_index:start_index = 1 ;
 		coordinate_index:multipart_break_value = -1 ;
 		coordinate_index:geom_type = "multiline" ;
 	int coordinate_index_stop(instance) ;
@@ -201,10 +204,10 @@ variables:
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
-		x:standard_name = "geometry x node" ;
+		x:standard_name = "longitude" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
-		y:standard_name = "geometry y node" ;
+		y:standard_name = "latitude" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -230,31 +233,32 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipolygon {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 	coordinate_index = 10 ;
 	coordinates = 9 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1 ;
-		coordinate_index:hole_break_value = -2 ;
-		coordinate_index:outer_ring_order = "anticlockwise" ;
+		coordinate_index:geom_dimension = "instance" ;
+		coordinate_index:start_index = 1 ;
+		coordinate_index:outer_ring_order = "clockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
+		coordinate_index:multipart_break_value = -1 ;
 	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
-		x:standard_name = "geometry x node" ;
+		x:standard_name = "longitude" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
-		y:standard_name = "geometry y node" ;
+		y:standard_name = "latitude" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -280,31 +284,32 @@ Common Data Language (CDL):
 ```  
 netcdf sample_polygon_hole {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 	coordinate_index = 10 ;
 	coordinates = 9 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:geom_dimension = "instance" ;
+		coordinate_index:start_index = 1 ;
 		coordinate_index:hole_break_value = -2 ;
-		coordinate_index:outer_ring_order = "anticlockwise" ;
+		coordinate_index:outer_ring_order = "clockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
-		coordinate_index:geom_type = "multipolygon" ;
+		coordinate_index:geom_type = "polygon" ;
 	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
-		x:standard_name = "geometry x node" ;
+		x:standard_name = "longitude" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
-		y:standard_name = "geometry y node" ;
+		y:standard_name = "latitude" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -330,31 +335,33 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipolygon_hole {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 	coordinate_index = 16 ;
 	coordinates = 14 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:geom_dimension = "instance" ;
+		coordinate_index:start_index = 1 ;
 		coordinate_index:hole_break_value = -2 ;
-		coordinate_index:outer_ring_order = "anticlockwise" ;
+		coordinate_index:outer_ring_order = "clockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
+		coordinate_index:multipart_break_value = -1 ;
 	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
-		x:standard_name = "geometry x node" ;
+		x:standard_name = "longitude" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
-		y:standard_name = "geometry y node" ;
+		y:standard_name = "latitude" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -380,31 +387,33 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipolygons_holes {
 dimensions:
-	name_strlen = 1 ;
+	char = 1 ;
 	instance = 1 ;
 	coordinate_index = 30 ;
 	coordinates = 25 ;
 variables:
-	char instance_name(instance, name_strlen) ;
-		instance_name:long_name = "Instance Names" ;
+	char instance_name(instance, char) ;
+		instance_name:units = "unknown" ;
 		instance_name:standard_name = "instance_id" ;
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:multipart_break_value = -1 ;
+		coordinate_index:geom_dimension = "instance" ;
+		coordinate_index:start_index = 1 ;
 		coordinate_index:hole_break_value = -2 ;
-		coordinate_index:outer_ring_order = "anticlockwise" ;
+		coordinate_index:outer_ring_order = "clockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
 		coordinate_index:geom_type = "multipolygon" ;
+		coordinate_index:multipart_break_value = -1 ;
 	int coordinate_index_stop(instance) ;
 		coordinate_index_stop:long_name = "index for last coordinate in each instance geometry" ;
 		coordinate_index_stop:contiguous_ragged_dimension = "coordinate_index" ;
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
-		x:standard_name = "geometry x node" ;
+		x:standard_name = "longitude" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
-		y:standard_name = "geometry y node" ;
+		y:standard_name = "latitude" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -426,3 +435,4 @@ data:
 }
   
 ```  
+
