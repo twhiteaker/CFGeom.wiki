@@ -2,18 +2,21 @@ Jonathan and Chris,
 
 Thank you kindly for the replies and apologies for the delay on the response. Please see responses below. The comments were very useful in introducing some conceptual hangups and will help us moving forward. As usual, looking forward to continued discussion.
 
+A quick note. We've revised our thinking a bit and recorded our current design in an AGU poster: http://goo.gl/0NI4Sd. Based on the feedback in this thread and what we've learned in the process of preparing the poster and software, we need to discuss a bit more and will prepare a proposal for the community to review soon.
+
 > I was asking whether this means that for each *collection* (of points, lines or polygons) there is a *single* timeseries. For instance, in your example of a single geometry composed of several polygons, there is a single number for each time. But that is not the case for weather stations; for each weather station there is a timeseries, and at each time there is a different number (value of temperature, precipitation or whatever) for each weather station. You also write, "The US National Weather Service’s National Water Model (NWM) ... forecasts streamflow rates in about 2.7 million stream segments averaging 2km." The stream network is a MultiLineString geometry, but I don't think there is just one value of streamflow applying to the entire network at any given time; I guess there is a different timeseries for each stream segment. But in my example above, the Atlantic Ocean is a single polygon with a single timeseries for its average temperature, not a different timeseries for each node. Thus I am unclear about the dimensions of the data. In terms of your original example, does the data have dimensions (time,geometry, where geometry=1) or (time,node)?
 
-Before diving in here, it's critical to define some terminology. A `geometry` is meant to refer to a potentially multipart geometric entity that might otherwise be called a feature. A `geometry` is made up of one or more polygons or lines.  
+Before diving in, it's critical to define some terminology. A `geometry` is meant to refer to a potentially multipart geometric entity that might otherwise be called a feature. A `geometry` is made up of one or more points, lines, or polygons.
+
 That said, we are thinking the dimensions of time-varying data would be `(time, geometry)` where `time` and `geometry` may have arbitrary lengths. Hence, multiple time-varying variables could be associated with each geometry. Chris addressed this in his response.
 
-How geometry data is "exploded" is up to the client-software. The 2.7 million stream segments would likely not be a single MultiLineString geometry. The geometry counts could be 2.7 million Linestrings and 2.7 million Polygons. One could collapse all this geometry data into single multi-geometries, but this would prove unwieldy. Additionally, some of the Linestrings could be discontinuous multilinestring geometries (only requiring one index on the geometry dimension but consisting of two physical linestrings).
+How geometry data is "exploded" is up to the client-software. The 2.7 million stream segments would likely not be a single MultiLineString geometry. The geometry counts could be 2.7 million Linestrings and 2.7 million Polygons. One could collapse all this geometry data into single multi-geometries, but this would prove unwieldy. Some of the LineStrings could be discontinuous multilinestring geometries (only requiring one index on the geometry dimension but consisting of two physical LineStrings).
 
 > This seems to me to be a crucial difference. In the former case the simple geometry can be regarded as a more complex alternative to cells bounds - the cell has a complicated geometry of nodes and lines, but it's still a single cell. In the latter case you're providing many timeseries in an unstructured geometry, which is what ugrid describes. Which do you have in mind?
 
-We intend for this proposal to fit in the Discrete Sampling Geometry timeSeries featureType. So this proposal does not contain any new mechanism to link a time-varying data variable with a network composed of polygons, points, and lines (a whole hydrologic system for example). UGRID provides some mechanisms for this similar to other CF conventions (data is associated with a grid center point and its bounds for example - or a "face" has a center point in UGRID).
+We intend for this proposal to fit in the Discrete Sampling Geometry `timeSeries` featureType. So this proposal does not contain any new mechanism to link a time-varying data variable with a network composed of polygons, points, and lines (a whole hydrologic system for example). UGRID provides some mechanisms for this similar to other CF conventions (data is associated with a grid center point and its bounds for example - or a "face" has a center point in UGRID).
 
-It's possible your question is still not being addressed. "Nodes" are used in all geometries. We would never associate time-varying data with nodes or the edges between them. Data would always be associated with the geometry as a whole, or some might say feature, comprised of nodes.
+It's possible your question is still not being addressed. "Nodes" are used in all geometries. We would never associate time-varying data with nodes or the edges between them. Data would always be associated with the geometry (a feature comprised of nodes).
 
 > You propose the index variable in order for the convention to be like ugrid. However this still seems to me to be an unnecessary complexity and use of space if you aren't going to have many shared nodes. I think the case for having another convention, distinct from ugrid, is stronger if it is *unlike* ugrid in this respect, and therefore simpler as well.
 
@@ -49,11 +52,12 @@ This is not a bad approach and, with some modifications, it could be used. A few
 
 * In regards to "ragged array of ragged arrays", this is solved in our proposal by using multiple coordinate index / geometry variables indicating a "geom/instance" dimension to identify associated data variables. These variables may use their own coordinate vectors or index into shared coordinate vectors. Some more discussion on this when responding to Chris's comments.
 * This approach is more complex, in our opinion, than the indexing approach. In the case of multiple geometries in a single file, it is not clear how these variables are all linked together. The coordinate index variable hosts the attributes necessary for self-description.
-* We had considered adopting something along these lines to avoid the use of "break values". We wanted to avoid variables where possible. The contiguous ragged approach requires only stop indexing (one additional variable). For NetCDF4 ragged arrays, no ragged indexing is required keeping the schema clean. Geometries lend themselves naturally to NetCDF4 ragged arrays.
+* We had considered adopting something along these lines to avoid the use of "break values". We wanted to avoid variables where possible. The contiguous ragged approach requires only stop indexing (one additional variable). For NetCDF4 ragged arrays, no ragged indexing is required keeping the schema clean. Geometries lend themselves naturally to NetCDF4 ragged arrays. We agree break values are confusing. Break values present a reasonable solution without adding considerable instrumentation for multi-part geometries which will generally be an exception.
 * The nice thing about the coordinate index approach is that one approach basically works for all geometry types. In your example, `number_of_parts` and `inout` are only present for multi-geometries (multipolygons).
-* It is more difficult to extract a single geometry using this approach. Not that big of deal necessarily, but the contiguous ragged and NetCDF4 variable length make the process relatively simple.
+* It is more difficult to extract a single geometry using this approach. Not that big of deal necessarily, but the contiguous ragged and NetCDF4 variable length make the process relatively simple. With geometries, we view single element / random access as an important schema characteristic.
 
-So according to this proposal your CDL would look something like the following. Note, the ragged index and nodes have been broken onto one line per geometry:
+For comparison, your CDL would look something like the following when transformed into our proposal. Note, the ragged index and nodes have been broken onto one line per geometry:
+
 ```
 geom=3;
 index=44;
@@ -84,7 +88,7 @@ y = 0, 0, 20, 20, 1, 5, 1, 15, 19, 15, 15, 19, 15, 25, 25, 29, 25, 25, 29,
 20, 40, 40, 5, 10, 15;
 ```
 
-Okay, on to Chris's comments.
+On to Chris's comments.
 
 > I think it may be helpful to borrow terminology (and the data model) from the GIS world here. In this case, I am referencing the geoJSON spec, as I happen to be working with that at the moment, but the basic data model is pretty consistent.
 
