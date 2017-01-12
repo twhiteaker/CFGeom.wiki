@@ -1,30 +1,27 @@
-
-Terms and Definitions:
-Feature  
-...
-Geometry  
-...
-
-
-
 Submitters: Ben Koziol, Tim Whiteaker, and David Blodgett  
-
-Introduction:  
+  
+### Terms and Definitions:  
+Feature  
+...  
+Geometry  
+...  
+  
+### Introduction:  
 Discrete Sampling Geometries (DSGs) handle data from one or (a collection of) `timeSeries` (point), `Trajectory`, `Profile`, `TrajectoryProfile` or `timeSeriesProfile` geometries. Measurements are from a **point** (timeSeries and Profile) or **points** along a trajectory. In this proposal we reuse the core DSG `timeSeries` type which provides support for basic time series use cases e.g., a timeSeries which is measured (or modeled) at a given point.  
 DSGs have no system to define a geometry (point, polyline, polygon, etc) and an association with a time series that applies over that entire geometry e.g, The expected rainfall in this watershed polygon for some period of time is 10 mm.  
 As suggested in the last paragraph of section 9.1, current practice is to assign a representative point or just use an ID and forgo spatial information within a NetCDF-CF file. In order to satisfy a number of environmental modeling use cases, we need a way to encode a geometry (point, line, polygon, multiLine, or multiPolygon) that is the static spatial element to which one or more timeseries can be associated.  
 In this proposal, we provide an encoding to define collections of geometries (point, line, polygon, multiLine, or multiPolygon). It interfaces cleanly with the existing Discrete Sampling Geometry specification, enabling DSGs and Geometries to be used in tandem to describe relevant datasets.
 
-Looking Forward:  
+### Looking Forward:  
 This proposal is a compromise solution that attempts to stay true to CF ideals and fit within the structure of the existing specification with minimal disruption. Line and polygon data types often require variable length arrays. Development of this proposal has brought to light the need for a general abstraction for variable length arrays in NetCDF-CF. Such a general abstraction would necessarily be reusable for character arrays, ragged arrays of time series, and ragged arrays of geometry nodes, as well as any other ragged data structures that may come up in the future. This proposal does not introduce such a general ragged array abstraction but does not preclude such a development in the future. 
 
-Three Alternative Approaches:
+### Three Alternative Approaches:
 Respecting the human readability ideal of NetCDF-CF, the development of this proposal started from a human readable format for geometries known as [Well Known Text](https://en.wikipedia.org/wiki/Well-known_text). Three high level design approaches considered while developing this proposal.  
 - Direct use of well known text. In this approach, well known text strings would be encoded using character arrays following a contiguous ragged array approach to index the character array by geometry (or instance in DSG parlance).
 - Implement the well known text approach using a NetCDF binary array. In this approach, well known text separators (brackets, commas and spaces) for multipoint, multiline, multipolygon, and polygon holes, would be encoded as break type separator values like -1 for multiparts and -2 for holes. 
 - implement the fundamental dimensions of geometry data in NetCDF. In this approach, additional dimensions and variables along those dimensions would be introduced to represent geometries, geometry parts, geometry nodes, and unique (potentially shared) coordinate locations for nodes to reference.
 
-Selected Approach:
+### Selected Approach:
 The first approach was seen as too opaque to stay true to the CF ideal of complete self description. The third approach seemed needlessly verbose and difficult to implement. The second approach was selected for the following reasons:
 - The second approach is just as or more human-readable than the third.
 - Use of break values keeps geometries relatively atomic.
@@ -32,15 +29,16 @@ The first approach was seen as too opaque to stay true to the CF ideal of comple
 - Character arrays, which are needed for options one and three, are cumbersome to use in some programming languages in common use with NetCDF.
 - ...
 
-Description of changes to existing CF specification:  
+### Description of changes to existing CF specification:  
 In NetCDF-CF 1.7, Discrete Sampling Geometries separate dimensions and variables into two types--[instance and element](http://cfconventions.org/cf-conventions/cf-conventions.html#_collections_instances_and_elements). Instance refers to individual points, trajectories, profiles, etc. These would sometimes be referred to as features given that they are identified entities that can have associated attributes and be related to other entities. Element dimensions describe temporal or other dimensions to describe data on a per-instance basis. This proposal extends the DSG `timeSeries` [featuretype](http://cfconventions.org/cf-conventions/cf-conventions.html#_features_and_feature_types) such that the geospatial coordinates of the instances can be multipoint, line, multiline, polygon, or multipolygon geometries. Rather than overload the DSG contiguous ragged array encoding, designed with timeseries in mind, a geometry ragged array encoding is introduced in a new section 9.3.5. [See this google doc for specific proposed changes.](https://docs.google.com/document/d/1tpl2VL8Ed_or5BOffawKiaOitOaMuwWh6QzkI1BtCaA/edit)
 
-Example: Representation of WKT-style polygons in a NetCDF-3 timeSeries featureType.
+### Example: Representation of WKT-style polygons in a NetCDF-3 timeSeries featureType.
 
 Below is sample CDL demonstrating how polygons can be encoded in NetCDF-3 using a continuous ragged array-like encoding. There are three details to note in the example below.  
 - The attribute `contiguous_ragged_dimension` with value of a dimension in the file.  
 - The `geom_coordinates` attribute with a value containing a space seperated string of variable names.
 - The cf_role `geometry_x_node` and `geometry_y_node`.  
+
 These three attributes form a system to fully describe collections of multipolygon feature geometries. Any variable that has the `continuous_ragged_dimension` attribute contains integers that indicate the 0-indexed starting position of each geometry along the instance dimension. Any variable that uses the dimension referenced in the `continuous_ragged_dimension` attribute can be interpreted using the values in the variable containing the `contiguous_ragged_dimension` attribute. The variables referenced in the `geom_coordinates` attribute describe spatial coordinates of geometries. These variables can also be identified by the `cf_role`s `geometry_x_node` and `geometry_y_node`. Note that the example below also includes a mechanism to handle multipolygon features that also contain holes.
 
 ```
