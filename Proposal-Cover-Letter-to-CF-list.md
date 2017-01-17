@@ -4,13 +4,13 @@ Submitters: Ben Koziol, Tim Whiteaker, and David Blodgett
 The proposed addition to NetCDF-CF introduced below is inspired by a pre-existing data model governed by OGC and ISO as ISO 19125-1. [More information can be found here.](https://en.wikipedia.org/wiki/Simple_Features). To the knowledge of the authors, it is consistent with ISO 19125-1 but has not been specified using the formalisms of OGC or ISO. Language used attempts to hold true to NetCDF-CF semantics while not conflicting with the existing standards baseline. While this proposal does not support the entire scope of the the simple features ecosystem, it does support the core data types in most common use around the community.
   
 ### Terms and Definitions:  
-(taken from [OGC  06-103r4 OpenGIS Implementation Specification for Geographic information - Simple feature access - Part 1: Common architecture](http://www.opengeospatial.org/standards/sfa))
-Feature:  
-abstraction of real world phenomena - typically a geospatial abstraction with associated descriptive attributes.
-Simple Feature:  
+(taken from [OGC  06-103r4 OpenGIS Implementation Specification for Geographic information - Simple feature access - Part 1: Common architecture](http://www.opengeospatial.org/standards/sfa))  
+**Feature:**  
+abstraction of real world phenomena - typically a geospatial abstraction with associated descriptive attributes.  
+**Simple Feature:**  
 a feature with all geometric attributes described piecewise by straight line or planar interpolation between sets of
-points
-Geometry (geometric complex:  
+points  
+**Geometry (geometric complex):**  
 a set of disjoint geometric primitives - here this is one or more points lines or polygons that form the spatial representation of a feature.
 
   
