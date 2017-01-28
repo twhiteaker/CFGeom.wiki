@@ -94,6 +94,7 @@ variables:
     someData:featureType = "timeSeries" ;
 // global attributes:
     :Conventions = "CF-1.8" ;
+    :featureType = "timeSeries"
     
 data:
 
