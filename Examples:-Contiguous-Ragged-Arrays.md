@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2016-12-07 20:56:08   
+Created 2017-01-28 07:48:41   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -19,14 +19,17 @@ variables:
 		lat:_FillValue = -999. ;
 		lat:long_name = "latitude of the observation" ;
 		lat:standard_name = "latitude" ;
+		lat:cf_role = "geometry_y_node" ;
 	double lon(instance) ;
 		lon:units = "degrees_east" ;
 		lon:_FillValue = -999. ;
 		lon:long_name = "longitude of the observation" ;
 		lon:standard_name = "longitude" ;
+		lon:cf_role = "geometry_x_node" ;
 
 // global attributes:
-		:Conventions = "CF-1.7" ;
+		:Conventions = "CF-1.8" ;
+		:featureType = "geometry" ;
 data:
 
  instance_name =
@@ -56,7 +59,6 @@ variables:
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:geom_dimension = "instance" ;
 		coordinate_index:start_index = 1 ;
 		coordinate_index:geom_type = "line" ;
 	int coordinate_index_stop(instance) ;
@@ -65,11 +67,14 @@ variables:
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
+		x:cf_role = "geometry_x_node" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
+		y:cf_role = "geometry_y_node" ;
 
 // global attributes:
+		:featureType = "geometry" ;
 		:Conventions = "CF-1.8" ;
 data:
 
@@ -104,7 +109,6 @@ variables:
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:geom_dimension = "instance" ;
 		coordinate_index:start_index = 1 ;
 		coordinate_index:outer_ring_order = "clockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
@@ -115,11 +119,14 @@ variables:
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
+		x:cf_role = "geometry_x_node" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
+		y:cf_role = "geometry_y_node" ;
 
 // global attributes:
+		:featureType = "geometry" ;
 		:Conventions = "CF-1.8" ;
 data:
 
@@ -155,14 +162,17 @@ variables:
 		lat:_FillValue = -999. ;
 		lat:long_name = "latitude of the observation" ;
 		lat:standard_name = "latitude" ;
+		lat:cf_role = "geometry_y_node" ;
 	double lon(instance) ;
 		lon:units = "degrees_east" ;
 		lon:_FillValue = -999. ;
 		lon:long_name = "longitude of the observation" ;
 		lon:standard_name = "longitude" ;
+		lon:cf_role = "geometry_x_node" ;
 
 // global attributes:
-		:Conventions = "CF-1.7" ;
+		:Conventions = "CF-1.8" ;
+		:featureType = "geometry" ;
 data:
 
  instance_name =
@@ -195,7 +205,6 @@ variables:
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:geom_dimension = "instance" ;
 		coordinate_index:start_index = 1 ;
 		coordinate_index:multipart_break_value = -1 ;
 		coordinate_index:geom_type = "multiline" ;
@@ -205,11 +214,14 @@ variables:
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
+		x:cf_role = "geometry_x_node" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
+		y:cf_role = "geometry_y_node" ;
 
 // global attributes:
+		:featureType = "geometry" ;
 		:Conventions = "CF-1.8" ;
 data:
 
@@ -244,7 +256,6 @@ variables:
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:geom_dimension = "instance" ;
 		coordinate_index:start_index = 1 ;
 		coordinate_index:outer_ring_order = "clockwise" ;
 		coordinate_index:closure_convention = "last_node_equals_first" ;
@@ -256,11 +267,14 @@ variables:
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
+		x:cf_role = "geometry_x_node" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
+		y:cf_role = "geometry_y_node" ;
 
 // global attributes:
+		:featureType = "geometry" ;
 		:Conventions = "CF-1.8" ;
 data:
 
@@ -295,7 +309,6 @@ variables:
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:geom_dimension = "instance" ;
 		coordinate_index:start_index = 1 ;
 		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "clockwise" ;
@@ -307,11 +320,14 @@ variables:
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
+		x:cf_role = "geometry_x_node" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
+		y:cf_role = "geometry_y_node" ;
 
 // global attributes:
+		:featureType = "geometry" ;
 		:Conventions = "CF-1.8" ;
 data:
 
@@ -346,7 +362,6 @@ variables:
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:geom_dimension = "instance" ;
 		coordinate_index:start_index = 1 ;
 		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "clockwise" ;
@@ -359,11 +374,14 @@ variables:
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
+		x:cf_role = "geometry_x_node" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
+		y:cf_role = "geometry_y_node" ;
 
 // global attributes:
+		:featureType = "geometry" ;
 		:Conventions = "CF-1.8" ;
 data:
 
@@ -398,7 +416,6 @@ variables:
 	int coordinate_index(coordinate_index) ;
 		coordinate_index:long_name = "ragged index for coordinates and geometry break values" ;
 		coordinate_index:geom_coordinates = "x y" ;
-		coordinate_index:geom_dimension = "instance" ;
 		coordinate_index:start_index = 1 ;
 		coordinate_index:hole_break_value = -2 ;
 		coordinate_index:outer_ring_order = "clockwise" ;
@@ -411,11 +428,14 @@ variables:
 	double x(coordinates) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
+		x:cf_role = "geometry_x_node" ;
 	double y(coordinates) ;
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
+		y:cf_role = "geometry_y_node" ;
 
 // global attributes:
+		:featureType = "geometry" ;
 		:Conventions = "CF-1.8" ;
 data:
 
@@ -435,4 +455,3 @@ data:
 }
   
 ```  
-
