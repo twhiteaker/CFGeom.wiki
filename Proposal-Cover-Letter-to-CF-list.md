@@ -1,8 +1,18 @@
-Submitters: David Blodgett, Tim Whiteaker, and Ben Koziol
+Dear CF Community,
+
+We are pleased to submit this proposal for your consideration and review. The cover letter we've prepared below provides some background and explanation for the proposed approach. The google doc here is an excerpt of the CF specification with track changes turned on. Permissions for the document allow any google user to comment, so feel free to comment and ask questions in line.
+
+Thank you for your time and consideration.
+
+Best Regards,
+
+David Blodgett, Tim Whiteaker, and Ben Koziol
 
 ### Preface
 
-The proposed addition to NetCDF-CF introduced below is inspired by a pre-existing data model governed by OGC and ISO as ISO 19125-1. [More information on Simple Features may be found here.](https://en.wikipedia.org/wiki/Simple_Features) To the knowledge of the authors, it is consistent with ISO 19125-1 but has not been specified using the formalisms of OGC or ISO. Language used attempts to hold true to NetCDF-CF semantics while not conflicting with the existing standards baseline. While this proposal does not support the entire scope of the the simple features ecosystem, it does support the core data types in most common use around the community.
+The proposed addition to NetCDF-CF introduced below is inspired by a pre-existing data model governed by OGC and ISO as ISO 19125-1. [More information on Simple Features may be found here.](https://en.wikipedia.org/wiki/Simple_Features) To the knowledge of the authors, it is consistent with ISO 19125-1 but has not been specified using the formalisms of OGC or ISO. Language used attempts to hold true to NetCDF-CF semantics while not conflicting with the existing standards baseline. While this proposal does not support the entire scope of the the simple features ecosystem, it does support the core data types in most common use around the community.  
+
+The other existing standard to mention is the [UGRID convention](http://ugrid-conventions.github.io/ugrid-conventions/). The authors have experience reading and writing UGRID and have designed the proposed structure in a way that is inspired by and consistent with it.
   
 ### Terms and Definitions
 
