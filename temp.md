@@ -9,16 +9,25 @@ dimensions:
 variables:
  char instance_name(instance, strlen) ;
    instance_name:cf_role = "timeseries_id" ;
+ double someVariable(instance) ;
+   someVariable:long_name = "a variable describing a single-valued attribute of a polygon" ;
+   someVariable:coordinates = "rep_x rep_y" ; // or maybe "sf" or "instance_name"?
+ int time(time) ;
+   time:units = "days since 2000-01-01" ;
+ double someData(instance, time) ;
+   someData:coordinates = "time rep_x rep_y" ; // or maybe "time sf" or "time instance_name"
+   someData:featureType = "timeSeries" ;
+   someData:geometry="sf";
  int sf; // containing variable -- datatype irrelevant because no data
    sf:geom_type = "multipolygon" ; // could be node_topology_type
    sf:node_count_variable="node_count";
    sf:geom_coordinates = "x y" ;
+   sf:part_count = "part_node_count" ;
+   sf:part_type = "part_type" ; // Note required unless polygons with holes present.
    sf:outer_ring_order = "anticlockwise" ; // not required if written in spec?
    sf:closure_convention = "last_node_equals_first" ; // not required if written in spec?
    sf:outer_type_code = 0 ; // not required if written in spec?
    sf:inner_type_code = 1 ; // not required if written in spec?
-   sf:part_count = "part_node_count" ;
-   sf:part_type = "part_type" ;
  int node_count(instance);
    node_count:long_name = “count of coordinates in each instance geometry" ;
  int part_node_count(part) ;
@@ -33,14 +42,6 @@ variables:
    y:units = "degrees_north" ;
    y:standard_name = “latitude” ; // or projection_y_coordinate
    y:cf_role = "geometry_y_node"
- double someVariable(instance) ;
-   someVariable:long_name = "a variable describing a single-valued attribute of a polygon" ;
- int time(time) ;
-   time:units = "days since 2000-01-01" ;
- double someData(instance, time) ;
-   someData:coordinates = "time rep_x rep_y" ; // or maybe "time sf" or "time instance_name"
-   someData:featureType = "timeSeries" ;
-   someData:geometry="sf";
 // global attributes:
     :Conventions = "CF-1.8" ;
 
