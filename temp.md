@@ -11,11 +11,11 @@ variables:
    instance_name:cf_role = "timeseries_id" ;
  double someVariable(instance) ;
    someVariable:long_name = "a variable describing a single-valued attribute of a polygon" ;
-   someVariable:coordinates = "rep_x rep_y" ; // or maybe "sf" or "instance_name"?
+   someVariable:coordinates = "sf" ; // or "instance_name"?
  int time(time) ;
    time:units = "days since 2000-01-01" ;
  double someData(instance, time) ;
-   someData:coordinates = "time rep_x rep_y" ; // or maybe "time sf" or "time instance_name"
+   someData:coordinates = "time sf" ; // or "time instance_name"?
    someData:featureType = "timeSeries" ;
    someData:geometry="sf";
  int sf; // containing variable -- datatype irrelevant because no data
@@ -52,6 +52,15 @@ data:
   "bang",
   "pow" ;
 
+ someVariable = 1, 2, 3 ;
+
+ time = 1, 2, 3, 4, 5 ;
+
+ someData =
+  1, 2, 3, 4, 5,
+  1, 2, 3, 4, 5,
+  1, 2, 3, 4, 5 ;
+
  node_count = 25, 15, 7 ;
 
  part_node_count = 5, 4, 4, 4, 4, 8, 6, 8, 4 ;
@@ -65,14 +74,5 @@ data:
  y = 0, 0, 20, 20, 0, 1, 5, 1, 1, 15, 19, 15, 15, 15, 19, 15, 15, 25, 25, 29, 
     25, 25, 25, 29, 25, -40, -45, -30, -40, -35, -30, -10, -5, -20, -35, -20, -15, -25, -20, 20,
     40, 40, 20, 5, 10, 15, 5 ;
-
- someVariable = 1, 2, 3 ;
-
- time = 1, 2, 3, 4, 5 ;
-
- someData =
-  1, 2, 3, 4, 5,
-  1, 2, 3, 4, 5,
-  1, 2, 3, 4, 5 ;
 }
 ```
