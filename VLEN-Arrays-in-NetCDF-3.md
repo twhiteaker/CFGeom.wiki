@@ -1,6 +1,6 @@
 # Deprecated - A Proposal for Variable Length (VLEN, AKA Ragged) Dimensions and Arrays in NetCDF 3.0.
 
-This was part of a progression toward the current proposal. This approach is deprecated but may be of interest to future efforts. While this approach has the advantage of random access to a given item, it was seen as a second way of accomplishing the same thing as the current CF DSG CRA approach, and in practice computing a stop index on the fly from a CRA index takes little time (0.1 seconds for a CRA index into 2.7 million geometries as tested on a mediocre PC).
+This was part of a progression toward the current proposal. This approach is deprecated but may be of interest to future efforts. While this approach has the advantage of random access to a given item, it was seen by the CF community as a second way of accomplishing the same thing as the current CF DSG CRA approach, and in practice computing a stop index on the fly from a CRA index takes little time (0.1 seconds for a CRA index into 2.7 million geometries as tested on a mediocre PC). The approach also has the disadvantage of requiring disambiguation regarding whether the index is zero- or one-based.
 
 This is a general system for VLEN dimensions and arrays that is very similar to the Discrete Sampling Geometry (DSG) Contiguous Ragged Array (CRA) system.
 
