@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2017-03-13 21:25:03   
+Created 2017-03-14 11:07:41   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -19,9 +19,9 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "point" ;
-		geom_container:node_coordinates = "x y" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "point" ;
+		geometry_container:node_coordinates = "x y" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -34,7 +34,7 @@ data:
 
  y = 10 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 }
   
 ```  
@@ -58,10 +58,10 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "line" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "line" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 
@@ -76,7 +76,7 @@ data:
 
  y = 10, 30, 40 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 3 ;
 }
@@ -102,10 +102,10 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "polygon" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "polygon" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 
@@ -120,7 +120,7 @@ data:
 
  y = 10, 20, 40, 40, 10 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 5 ;
 }
@@ -146,10 +146,10 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "multipoint" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "multipoint" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 
@@ -164,7 +164,7 @@ data:
 
  y = 40, 30, 20, 10 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 4 ;
 }
@@ -191,11 +191,11 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "multiline" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
-		geom_container:part_node_count = "part_node_count" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "multiline" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
+		geometry_container:part_node_count = "part_node_count" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
@@ -212,7 +212,7 @@ data:
 
  y = 10, 20, 40, 40, 30, 20, 10 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 7 ;
 
@@ -241,11 +241,11 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "multipolygon" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
-		geom_container:part_node_count = "part_node_count" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "multipolygon" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
+		geometry_container:part_node_count = "part_node_count" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
@@ -262,7 +262,7 @@ data:
 
  y = 20, 40, 40, 20, 5, 10, 20, 10, 5 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 9 ;
 
@@ -291,12 +291,12 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "polygon" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
-		geom_container:part_node_count = "part_node_count" ;
-		geom_container:part_type = "part_type" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "polygon" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
+		geometry_container:part_node_count = "part_node_count" ;
+		geometry_container:part_type = "part_type" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
@@ -315,7 +315,7 @@ data:
 
  y = 10, 20, 40, 45, 10, 30, 20, 35, 30 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 9 ;
 
@@ -346,12 +346,12 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "multipolygon" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
-		geom_container:part_node_count = "part_node_count" ;
-		geom_container:part_type = "part_type" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "multipolygon" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
+		geometry_container:part_node_count = "part_node_count" ;
+		geometry_container:part_type = "part_type" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
@@ -370,7 +370,7 @@ data:
 
  y = 40, 30, 45, 40, 35, 20, 5, 10, 30, 35, 20, 25, 15, 20 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 14 ;
 
@@ -401,12 +401,12 @@ variables:
 		y:units = "degrees_north" ;
 		y:standard_name = "latitude" ;
 		y:cf_role = "geometry_y_node" ;
-	float geom_container ;
-		geom_container:geom_type = "multipolygon" ;
-		geom_container:node_count = "node_count" ;
-		geom_container:node_coordinates = "x y" ;
-		geom_container:part_node_count = "part_node_count" ;
-		geom_container:part_type = "part_type" ;
+	float geometry_container ;
+		geometry_container:geometry_type = "multipolygon" ;
+		geometry_container:node_count = "node_count" ;
+		geometry_container:node_coordinates = "x y" ;
+		geometry_container:part_node_count = "part_node_count" ;
+		geometry_container:part_type = "part_type" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
@@ -427,7 +427,7 @@ data:
  y = 0, 20, 20, 0, 0, 1, 1, 5, 1, 15, 15, 19, 15, 15, 15, 19, 15, 25, 29, 25, 
     25, 25, 29, 25, 25 ;
 
- geom_container = _ ;
+ geometry_container = _ ;
 
  node_count = 25 ;
 
