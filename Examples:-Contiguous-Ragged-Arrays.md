@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2017-03-13 21:15:23   
+Created 2017-03-13 21:25:03   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -11,7 +11,6 @@ dimensions:
 	instance = 1 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(instance) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -51,7 +50,6 @@ dimensions:
 	node = 3 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -96,7 +94,6 @@ dimensions:
 	node = 5 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -141,7 +138,6 @@ dimensions:
 	node = 4 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -187,7 +183,6 @@ dimensions:
 	part = 2 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -238,7 +233,6 @@ dimensions:
 	part = 2 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -289,7 +283,6 @@ dimensions:
 	part = 2 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -345,7 +338,6 @@ dimensions:
 	part = 3 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -401,7 +393,6 @@ dimensions:
 	part = 6 ;
 variables:
 	char instance_name(instance, char) ;
-		instance_name:units = "unknown" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
