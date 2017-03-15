@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2017-03-14 12:38:41   
+Created 2017-03-15 08:33:16   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -296,13 +296,13 @@ variables:
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
 		geometry_container:part_node_count = "part_node_count" ;
-		geometry_container:part_type = "part_type" ;
+		geometry_container:polygon_ring_type = "polygon_ring_type" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
-	int part_type(part) ;
-		part_type:long_name = "type of each geometry part" ;
+	int polygon_ring_type(part) ;
+		polygon_ring_type:long_name = "type of each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -321,7 +321,7 @@ data:
 
  part_node_count = 5, 4 ;
 
- part_type = -1, -2 ;
+ polygon_ring_type = 1, 0 ;
 }
   
 ```  
@@ -351,13 +351,13 @@ variables:
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
 		geometry_container:part_node_count = "part_node_count" ;
-		geometry_container:part_type = "part_type" ;
+		geometry_container:polygon_ring_type = "polygon_ring_type" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
-	int part_type(part) ;
-		part_type:long_name = "type of each geometry part" ;
+	int polygon_ring_type(part) ;
+		polygon_ring_type:long_name = "type of each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -376,7 +376,7 @@ data:
 
  part_node_count = 4, 6, 4 ;
 
- part_type = -1, -1, -2 ;
+ polygon_ring_type = 1, 1, 0 ;
 }
   
 ```  
@@ -406,13 +406,13 @@ variables:
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
 		geometry_container:part_node_count = "part_node_count" ;
-		geometry_container:part_type = "part_type" ;
+		geometry_container:polygon_ring_type = "polygon_ring_type" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
-	int part_type(part) ;
-		part_type:long_name = "type of each geometry part" ;
+	int polygon_ring_type(part) ;
+		polygon_ring_type:long_name = "type of each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -433,7 +433,7 @@ data:
 
  part_node_count = 5, 4, 4, 4, 4, 4 ;
 
- part_type = -1, -2, -2, -2, -1, -1 ;
+ polygon_ring_type = 1, 0, 0, 0, 1, 1 ;
 }
   
 ```  
