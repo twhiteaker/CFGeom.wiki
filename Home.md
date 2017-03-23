@@ -1,122 +1,100 @@
-_Version 0.01.0_
+_Version 0.1.0_
 
 # DRAFT - NetCDF-CF Convention for Representing Simple Geometries
 
 ## Overview
 
- * Describe purpose and provide justification. 
- * Identify the scope of the specification.
+This NetCDF-CF extension provides a mechanism to specify a geometry as the spatial representation of the indices of a dimensions. The intended use case for this functionality is specifying a geometry for each instance in a timeSeries featuretype discrete sampling geometry, which only supports a point represntation for the nstances on its own. This extension buids on the concept of `cell_bounds` but does not follow the `cell_bounds` pattern strictly. 
+
+A `geometry` attribute contains a variable name of what we will reffer to as a geometry container variable. This geometry container is similar to the coordinate reference system container variable in that it contains no data, but holds metadata and points to other variables that make up the geometry. The geometry container must hold a `geometry_type` and `node_coordinates` attribute. Depending on the `geometry_type`, the geometry container may also need to contain a `node_count`, `part_node_count`, and `outside_ring` attribute. These attributes are described in detail below.
+
+While this proposal is applicable to any variable with a dimension for which a geometry exists for each position, the use case that prompted it requires that geometry be joined to the instance dimension of a Discrete Sampling Geometry `timeSeries` featuretype. In this case, any data variables can be given a `geometry` attribute that is to be interpreted as the representative geometry for the quantity held in the variable. An example of this is areal average precipitation over a watershed. 
+
+Note that several geometry types could be encoded in a single file. For example, a watershed model may have estimates of discharge at catchment outlet points, average stream conditions associated with the channels in catchment, and average precipitation over catchment areas. In this case, the number of modeling units and IDs of the modeling units remain the same, but the geospatial element that should be used to interpret the model data is different for each type of variable.
 
 ## Terminology
 
  * Contiguous Ragged Array
- * Exterior
+> As defined in NetCDF-CF 1.7 Chapter 9, the contiguous ragged array uses one long array and an accompanying count variable that indicates the count of indices in each contiguous block of data associated with each instance. The number of instances is the length of the count variable and the sum of the values in the count variable is the length of the long array.
  * Geometry
+ > A geometry is usually thought to be a spatial representation of a real-world feature. It can be disjoint and have multiple parts described by multiple points, polylines, or polygons.
  * Geometry Type
- * Hole
- * Interior
+ > In this CF extension geometry type is limited to point, multipoint, line, multiline, polygon and multipolygon types. Other types exist and may be introduced in a later version of the specification.
+ * Geometry Container
+ > A variable, identified by a `geometry` attribute of a data variable that contains only attributes of the geometry in question.
+ * Inside
+ > A polygon node ring that forms a hole in an encompassing polygon ring.
  * Multi-Part Geometry
- * Ragged Array
+ > A geometry that corresponds to a single instance or feature but is made up of multiple independant points, polylines or polygons.
+ * Outside
+ > A polygon node ring that forms the outside edge of a polygon.
  * Single-Part Geometry
- * Start Index
+> A geometry that has only one point, string, or ring of nodes.
 
-## New Attributes and Standard Names
+## New attributes and cf\role values
 
-### For lines and geometries  
-**geom_type**  
-Options: point, multipolygon, multiline  
-Carried by a coordinate index and indicates the type of geometry present.
+**geometry_type**  
+Options: multipoint, polygon, multipolygon, mline, ultiline  
+Carried by a geometry container variable and indicates the type of geometry present.
 
-**geom_coordinates**  
-Carried by a coordinate index and indicates the x and y variables the index refers to.
+**node_coordinates**  
+Carried by a geometry container and contains the space delimited names of the x and y variables that contain geometry node coordinates.  
 
-**geom_dimension**  
-Carried by a coordinate index. Indicates the so-called instance dimension that has the same length as the number of geometries represented by the coordinate index.
+**node_count**. 
+Carried by a geometry container and contains the name of the variable containing count of nodes per geometry. Note that it may span multiple parts.  
 
-**stop_encoding**  
-Options: vlen, cra  
-Carried by a coordinate index and indicates the type of encoding used at to terminate each geometry.
+**part_node_count**  
+Carried by a geometry container and contains the name of the variable containing count of nodes per part. Note that it is not required for single part geometry types.  
 
-**outer_ring_order**  
-Options: anticlockwise, clockwise  
-Carried by a coordinate index for polygons only and indicates the ring order used for encoded polygons.
+**outside_ring**  
+Carried by a geometry container and contains the name of the variable that indicates if polygon parts are holes or not -- not required unless polygons with holes are present.  
 
-**closure_convention**  
-Options: last_node_equals_first, last_node_independent_of_first
-Carried by a coordinate index for polygons only and indicates the convention used to close polygons.
+**crs**  
+Carried by a geometry container and contains the name of a coordinate reference system container variable. Similar to `grid_mapping` but to be used with geometry.
 
-**hole_break_value**  
-Carried by a coordinate index for polygons only. Indicates the numerical value used to indicate a hole is the next coordinate ring.
+**geometry**  
+Carried by any 1-d variable defined on the same dimension as the variable indicated by the `node_count` attribute of the geometry container variable. Comparable to the `cell_bounds` attribute but links to representative geometry for each position in the variable indicated by the `node_count` attribute of the geometry container variable.
 
-**multipart_break_value**  
-Carried by a coordinate index for multilines and multipolygons. Indicates the numerical value used to indicate that the next coordinate ring is an additional polygon in the current geometry.
+**cf_role values `geometry_x_node` and `geometry_y_node`**  
+Carried by a variable indicated by a `node_coordinates` attribute of a geometry container. Indicates that the variable contains the x and y coordinates of the linked geometry container respectively.  
 
-**contiguous_ragged_dimension**  
-Carried by a contiguous ragged array geometry stop variable. Indicates the dimension that should be interpreted with the values in this variable.
 
-### For extension of the CF timeSeries featureType. (Proposed)  
-**featureType = "timeSeries"**  
-**Allow this attribute to be carried by any variable** indicating that it should be interpreted as a timeSeries featureType. 
+## Associating Geometries with Data Variables
 
-**cf_role = "geom_id"**  
-This proposed new cf_role could be used like 'timeseries_id', to specify the variable that uniquely identifies members of the instance dimension, but is more appropriate for identifying any geometry type. 
+Any variable can be given a `geometry` attribute containing the name of a geometry container variable. The geometry described in the geometry container must have an instance dimension that corresponds to one of the dimensions of the data variable. For point geometries this is the `node_coordinates`; for multipoint geometries it is the `part_count` variable; and for line, multiline, polygon, and multipolygon types it is the `node_count` variable. As can be seen in the examples, the `geometry` attribute that refers to a geometry container variable associated with a `instance_name` variable.
 
-## Enhanced Data Model (NetCDF 4 Ragged Arrays)
+## Single-Part Geometries.
 
- * CDL for Point, LineString, and Polygon + Descriptions
+The geometry container specifies the `geometry_type` and `node_coordinates` for point as well as the `node_count` for line and polygon types. Since there are no holes in the polygon, the `outside_ring` attribute is ommited. The variables in the `node_coordinates` attribute contain the `cf_role` attributes `geometry_x_node` and `geometry_y_node`.  
 
-## Legacy Data Model (NetCDF 3 or 4 Contiguous Ragged Arrays)
+## Multi-Part Geometries and Polygons with Holes.
 
- * CDL for Point, LineString, and Polygon + Descriptions
+As seen in the multipart examples, all aspects of the single part encoding are present. Each multipart type gets a `part_node_count` attribute and variable. Note that the multipoint type does not have a `node_count` but `part_node_count` is used for consistency.
 
-## Encoding Multi-Part Geometries
-
-For multipart geometries, the coordinate index variable shall include a negative integer flagging the start of each new part to the current feature with the exception of the first part. The variable shall include an attribute named `multipart_break_value` to indicate the value of the flag.
+Polygons with inside rings require the addition of an `outside_ring` attribute and variable. This variable should contain the value 1 to indicate an outside polygon or 0 to indicate an inside polygon.
 
 ## Polygon Encoding Considerations
 
-The ecosystem of polygon specifications and software implementations of those specifications varies in how polygons are encoded. For example, some specifications require the last node of a polygon to be equivalent to the first as in the triangle described by the four nodes (0 0, 2 0, 1 2, 0 0), whereas others can represent a triangle with only three nodes as in (0 0, 2 0, 1 2).  In general, we recommend following conventions described in [ [OGC_SFA] ](#ogc_sfa), which define a polygon as follows:
-
-> A Polygon is a planar Surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior
-> boundary defines a hole in the Polygon.
+The ecosystem of polygon specifications and software implementations of those specifications varies in how polygons are encoded. For example, some specifications require the last node of a polygon to be equivalent to the first as in the triangle described by the four nodes (0 0, 2 0, 1 2, 0 0), whereas others can represent a triangle with only three nodes as in (0 0, 2 0, 1 2). In general, the NetCDF-CF polygon encoding rules follow conventions described in [ [OGC_SFA] ](#ogc_sfa)
 
 ### Polygon Node Order within Rings (Polygon Holes)
 
-For coordinate index variables with attribute `geom_type = "polygon"` or `geom_type = "multipolygon"`, if holes are present in one or more polygon features, the coordinate index values shall include a negative integer flagging the start of each hole. In this case, the variable shall include a `hole_break_value` attribute to indicate the flag value. Hole indices must be preceded by the coordinate indices of the polygon exterior (i.e. exterior indices - hole break value - hole/interior indices).
-
-Nodes within a polygon exterior or interior boundary (also known as a ring) are encoded clockwise or anticlockwise around the polygon.  Geospatial software may use the [ [Shoelace-alrogithm] ](#shoelace) to compute polygon area. This method requires that the order of nodes within the outer ring is opposite that of any holes. Therefore, we require that node orientation of holes is opposite that of outer rings. We recommend following the [ [OGC_SFA] ](#ogc_sfa) convention of using anticlockwise order for outer rings and clockwise order for holes.
-
-We recommend that the polygon node order be specified by the attribute `outer_ring_order` which is assigned to the coordinate index variable for the polygon geometry. The values currently defined for `outer_ring_order` are: 
-
-`anticlockwise`  
-Node order for the outer polygon ring is anticlockwise. Node order of any inner polygon rings is clockwise.
-
-`clockwise`  
-Node order for the outer polygon ring is clockwise. Node order of any inner polygon rings is anticlockwise.
+Nodes within a polygon exterior or interior boundary (also known as a ring) are encoded clockwise or anticlockwise around the polygon.  Geospatial software may use the [ [Shoelace-alrogithm] ](#shoelace) to compute polygon area. This method requires that the order of nodes within the outer ring is opposite that of any holes. The [ [OGC_SFA] ](#ogc_sfa) convention, using anticlockwise order for outer rings and clockwise order for holes is required for compliance with NetCDF-CF.
 
 ### First and Last Node Equivalence
 
-We recommend following the [ [OGC_SFA] ](#ogc_sfa) convention of topologically closing polygons by making the first and last polygon node coordinates within a ring equivalent. We recommend that the closure convention be specified by the attribute `closure_convention` which is assigned to the coordinate index variable for the polygon geometry. The values currently defined for `closure_convention` are: 
-
-`last_node_equals_first`  
-The last node in the coordinates of each polygon ring is equivalent to the first node in the same ring.
-
-`last_node_independent_of_first`  
-The last node in the coordinates of each polygon ring may or may not be equivalent to the first node in the same ring.
-
-## Multiple Geometry Abstractions (Point and Polygon) In a Single Group
+The [ [OGC_SFA] ](#ogc_sfa) convention of closing polygons by making the first and last polygon node coordinates within a ring equivalent is required.
 
 ## Adding a Coordinate Reference System (CRS)
 
-## Associating Geometries with Data Variables
+A CRS is strictly required for specification of geometries. The normal NetCDF-CF practice, of attaching a `grid_mapping` attribute containing the name of a CRS container variable to a data variable, can be used and the `grid_mapping` CRS should be assumed to apply to the geometry. However, the normal `grid_mapping`, which typically applies to auxiliary coordinate variables and remains  optional for use with geometries, can be overwridden by attaching a `crs` attribute that contains the name of a CRS container variable to the geometry container variable. If a `grid_mapping` is not present on a data variable linked to geometry, a `crs` attribute is required.  
+
 
 ## Reference Implementations
 
 ### Python
 
 ### R
-
-## Bibliography
 
 ### References
 
