@@ -62,11 +62,11 @@ Carried by a variable indicated by a `node_coordinates` attribute of a geometry 
 
 Any variable can be given a `geometry` attribute containing the name of a geometry container variable. The geometry described in the geometry container must have an instance dimension that corresponds to one of the dimensions of the data variable. For point geometries this is the `node_coordinates`; for multipoint, line, multiline, polygon, and multipolygon types it is the `node_count` variable. As can be seen in the examples, the `geometry` attribute that refers to a geometry container variable is associated with a `instance_name` variable.
 
-## Single-Part Geometries (Without Holes).
+## Single-Part Geometries (Without Holes)
 
 The geometry container specifies the `geometry_type` and `node_coordinates` for point as well as the `node_count` for line and polygon types. Since there are no holes in the polygon, the `outside_ring` attribute is omitted. The variables in the `node_coordinates` attribute contain the `cf_role` attributes `geometry_x_node` and `geometry_y_node` (and `geometry_z_node` if z-values are present).  
 
-## Multi-Part Geometries and Polygons with Holes.
+## Multi-Part Geometries and Polygons with Holes
 
 As seen in the multipart examples, all aspects of the single part encoding are present. Each multipart type gets a `part_node_count` attribute and variable. If a polygons with holes, i.e., interior rings, are present, the exterior polygon rings are treated as separate parts from the interior rings.  Note that because multipoints always have a single node per part, the `part_node_count` is not required for this geometry type.
 
