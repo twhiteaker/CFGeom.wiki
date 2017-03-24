@@ -52,7 +52,7 @@ Carried by a geometry container and contains the name of the variable that indic
 Carried by a geometry container and contains the name of a coordinate reference system container variable. Similar to `grid_mapping` but to be used with geometry. Not required if applicable `grid_mapping` attribute exists on associated data variable.
 
 **geometry**  
-Carried by any variable that shares a dimension with the geometry instances defined by the geometry container variable named by this attribute. Comparable to the `cell_bounds` attribute, but links to representative geometry for each position of dimension of the shared dimension.
+Carried by any variable that shares a dimension with the geometry instances defined by the geometry container variable named by this attribute. Comparable to the `cell_bounds` attribute, but links to representative geometry for each position of the shared dimension.
 
 **cf_role values `geometry_x_node`, `geometry_y_node`, and `geometry_z_node`**  
 Carried by a variable indicated by a `node_coordinates` attribute of a geometry container. Indicates that the variable contains the x, y, or z coordinates of the linked geometry container respectively.  
