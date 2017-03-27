@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2017-03-15 08:33:16   
+Created 2017-03-27 17:34:08   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -11,6 +11,7 @@ dimensions:
 	instance = 1 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(instance) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -50,6 +51,7 @@ dimensions:
 	node = 3 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -94,6 +96,7 @@ dimensions:
 	node = 5 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -138,6 +141,7 @@ dimensions:
 	node = 4 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -183,6 +187,7 @@ dimensions:
 	part = 2 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -233,6 +238,7 @@ dimensions:
 	part = 2 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -283,6 +289,7 @@ dimensions:
 	part = 2 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -296,13 +303,13 @@ variables:
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
 		geometry_container:part_node_count = "part_node_count" ;
-		geometry_container:interior_ring = "interior_ring" ;
+		geometry_container:interior_ring = "outside_ring" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
-	int interior_ring(part) ;
-		interior_ring:long_name = "type of each geometry part" ;
+	int outside_ring(part) ;
+		outside_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -321,7 +328,7 @@ data:
 
  part_node_count = 5, 4 ;
 
- interior_ring = 0, 1 ;
+ outside_ring = 0, 1 ;
 }
   
 ```  
@@ -338,6 +345,7 @@ dimensions:
 	part = 3 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -351,13 +359,13 @@ variables:
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
 		geometry_container:part_node_count = "part_node_count" ;
-		geometry_container:interior_ring = "interior_ring" ;
+		geometry_container:interior_ring = "outside_ring" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
-	int interior_ring(part) ;
-		interior_ring:long_name = "type of each geometry part" ;
+	int outside_ring(part) ;
+		outside_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -376,7 +384,7 @@ data:
 
  part_node_count = 4, 6, 4 ;
 
- interior_ring = 0, 0, 1 ;
+ outside_ring = 0, 0, 1 ;
 }
   
 ```  
@@ -393,6 +401,7 @@ dimensions:
 	part = 6 ;
 variables:
 	char instance_name(instance, char) ;
+		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -406,13 +415,13 @@ variables:
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
 		geometry_container:part_node_count = "part_node_count" ;
-		geometry_container:interior_ring = "interior_ring" ;
+		geometry_container:interior_ring = "outside_ring" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
-	int interior_ring(part) ;
-		interior_ring:long_name = "type of each geometry part" ;
+	int outside_ring(part) ;
+		outside_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
@@ -433,7 +442,7 @@ data:
 
  part_node_count = 5, 4, 4, 4, 4, 4 ;
 
- interior_ring = 0, 1, 1, 1, 0, 0 ;
+ outside_ring = 0, 1, 1, 1, 0, 0 ;
 }
   
 ```  
