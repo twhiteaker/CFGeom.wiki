@@ -93,7 +93,11 @@ A CRS is strictly required for specification of geometries. The normal NetCDF-CF
 
 ### Python
 
+https://github.com/twhiteaker/netCDF-CF-simple-geometry/tree/master/src/python/ncsg
+
 ### R
+
+https://github.com/dblodgett-usgs/NCDFSG
 
 ### References
 
