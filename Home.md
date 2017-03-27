@@ -6,7 +6,7 @@ _Version 0.1.0_
 
 This NetCDF-CF extension provides a mechanism to specify a geometry as the spatial representation of the indices of a dimension. The intended use case for this functionality is specifying a geometry for each instance in a timeSeries featureType discrete sampling geometry, which only supports a point representation for the instances on its own. This extension builds on the concept of `cell_bounds` but does not follow the `cell_bounds` pattern strictly. 
 
-A `geometry` attribute contains a variable name of what we will refer to as a geometry container variable. This geometry container is similar to the coordinate reference system container variable in that it contains no data, but holds metadata and points to other variables that make up the geometry. The geometry container must hold `geometry_type` and `node_coordinates` attributes. Depending on the `geometry_type`, the geometry container may also need to contain a `node_count`, `part_node_count`, and `outside_ring` attribute. These attributes are described in detail below.
+A `geometry` attribute contains a variable name of what we will refer to as a geometry container variable. This geometry container is similar to the coordinate reference system container variable in that it contains no data, but holds metadata and points to other variables that make up the geometry. The geometry container must hold `geometry_type` and `node_coordinates` attributes. Depending on the `geometry_type`, the geometry container may also need to contain a `node_count`, `part_node_count`, and `interior_ring` attribute. These attributes are described in detail below.
 
 While this proposal is applicable to any variable with a dimension for which a geometry exists for each position, the use case that prompted it requires that geometry be joined to the instance dimension of a Discrete Sampling Geometry `timeSeries` featureType. In this case, any data variable can be given a `geometry` attribute that is to be interpreted as the representative geometry for the quantity held in the variable. An example of this is areal average precipitation over a watershed. 
 
@@ -45,7 +45,7 @@ Carried by a geometry container and contains the name of the variable containing
 **part_node_count**  
 Carried by a geometry container and contains the name of the variable containing count of nodes per part. Note that it is not required for point, multipoint, and line geometry types, nor for polygons without holes.
 
-**outside_ring**  
+**interior_ring**  
 Carried by a geometry container and contains the name of the variable that indicates if polygon parts are holes or not -- not required unless polygons with holes are present.  
 
 **crs**  
@@ -64,13 +64,13 @@ Any variable can be given a `geometry` attribute containing the name of a geomet
 
 ## Single-Part Geometries (Without Holes)
 
-The geometry container specifies the `geometry_type` and `node_coordinates` for point as well as the `node_count` for line and polygon types. Since there are no holes in the polygon, the `outside_ring` attribute is omitted. The variables in the `node_coordinates` attribute contain the `cf_role` attributes `geometry_x_node` and `geometry_y_node` (and `geometry_z_node` if z-values are present).  
+The geometry container specifies the `geometry_type` and `node_coordinates` for point as well as the `node_count` for line and polygon types. Since there are no holes in the polygon, the `interior_ring` attribute is omitted. The variables in the `node_coordinates` attribute contain the `cf_role` attributes `geometry_x_node` and `geometry_y_node` (and `geometry_z_node` if z-values are present).  
 
 ## Multi-Part Geometries and Polygons with Holes
 
 As seen in the multipart examples, all aspects of the single part encoding are present. Each multipart type gets a `part_node_count` attribute and variable. If a polygons with holes, i.e., interior rings, are present, the exterior polygon rings are treated as separate parts from the interior rings.  Note that because multipoints always have a single node per part, the `part_node_count` is not required for this geometry type.
 
-Polygons with inside rings require the addition of an `outside_ring` attribute and variable. This variable should contain the value 1 to indicate an outside polygon or 0 to indicate an inside polygon.
+Polygons with inside rings require the addition of an `interior_ring` attribute and variable. This variable should contain the value 0 to indicate an outside polygon or 1 to indicate an inside polygon.
 
 ## Polygon Encoding Considerations
 
