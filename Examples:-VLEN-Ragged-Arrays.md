@@ -1,5 +1,5 @@
 # Examples - VLEN Ragged Arrays (NetCDF4 Only)
-Created 2017-03-21 15:10:04.434000
+Created 2017-03-27 08:44:58.423000
 
 ## Point (2D)
 Well-Known Text (WKT): ```POINT (30 10)```
@@ -421,15 +421,15 @@ variables:
     geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y" ;
     geometry_container:part_node_count = "part_node_count" ;
-    geometry_container:polygon_ring_type = "polygon_ring_type" ;
+    geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
     x:cf_role = "geometry_x_node" ;
   node_VLType y(instance) ;
     y:cf_role = "geometry_y_node" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
-  part_nodes_VLType polygon_ring_type(instance) ;
-    polygon_ring_type:long_name = "type of each geometry part" ;
+  part_nodes_VLType interior_ring(instance) ;
+    interior_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -443,7 +443,7 @@ data:
 
  part_node_count = {5, 4} ;
 
- polygon_ring_type = {1, 0} ;
+ interior_ring = {0, 1} ;
 }
 ```
 ## Polygon with One Interior Ring (3D)
@@ -462,7 +462,7 @@ variables:
     geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y z" ;
     geometry_container:part_node_count = "part_node_count" ;
-    geometry_container:polygon_ring_type = "polygon_ring_type" ;
+    geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
     x:cf_role = "geometry_x_node" ;
   node_VLType y(instance) ;
@@ -471,8 +471,8 @@ variables:
     z:cf_role = "geometry_z_node" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
-  part_nodes_VLType polygon_ring_type(instance) ;
-    polygon_ring_type:long_name = "type of each geometry part" ;
+  part_nodes_VLType interior_ring(instance) ;
+    interior_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -488,7 +488,7 @@ data:
 
  part_node_count = {5, 4} ;
 
- polygon_ring_type = {1, 0} ;
+ interior_ring = {0, 1} ;
 }
 ```
 ## MultiPolygon with One Interior Ring (2D)
@@ -507,15 +507,15 @@ variables:
     geometry_container:geometry_type = "multipolygon" ;
     geometry_container:node_coordinates = "x y" ;
     geometry_container:part_node_count = "part_node_count" ;
-    geometry_container:polygon_ring_type = "polygon_ring_type" ;
+    geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
     x:cf_role = "geometry_x_node" ;
   node_VLType y(instance) ;
     y:cf_role = "geometry_y_node" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
-  part_nodes_VLType polygon_ring_type(instance) ;
-    polygon_ring_type:long_name = "type of each geometry part" ;
+  part_nodes_VLType interior_ring(instance) ;
+    interior_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -529,7 +529,7 @@ data:
 
  part_node_count = {4, 6, 4} ;
 
- polygon_ring_type = {1, 1, 0} ;
+ interior_ring = {0, 0, 1} ;
 }
 ```
 ## MultiPolygon with One Interior Ring (3D)
@@ -548,7 +548,7 @@ variables:
     geometry_container:geometry_type = "multipolygon" ;
     geometry_container:node_coordinates = "x y z" ;
     geometry_container:part_node_count = "part_node_count" ;
-    geometry_container:polygon_ring_type = "polygon_ring_type" ;
+    geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
     x:cf_role = "geometry_x_node" ;
   node_VLType y(instance) ;
@@ -557,8 +557,8 @@ variables:
     z:cf_role = "geometry_z_node" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
-  part_nodes_VLType polygon_ring_type(instance) ;
-    polygon_ring_type:long_name = "type of each geometry part" ;
+  part_nodes_VLType interior_ring(instance) ;
+    interior_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -574,7 +574,7 @@ data:
 
  part_node_count = {4, 6, 4} ;
 
- polygon_ring_type = {1, 1, 0} ;
+ interior_ring = {0, 0, 1} ;
 }
 ```
 ## Multiple MultiPolygons with Interior Rings (2D)
@@ -593,15 +593,15 @@ variables:
     geometry_container:geometry_type = "multipolygon" ;
     geometry_container:node_coordinates = "x y" ;
     geometry_container:part_node_count = "part_node_count" ;
-    geometry_container:polygon_ring_type = "polygon_ring_type" ;
+    geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
     x:cf_role = "geometry_x_node" ;
   node_VLType y(instance) ;
     y:cf_role = "geometry_y_node" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
-  part_nodes_VLType polygon_ring_type(instance) ;
-    polygon_ring_type:long_name = "type of each geometry part" ;
+  part_nodes_VLType interior_ring(instance) ;
+    interior_ring:long_name = "type of each geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -617,6 +617,6 @@ data:
 
  part_node_count = {5, 4, 4, 4, 4, 4} ;
 
- polygon_ring_type = {1, 0, 0, 0, 1, 1} ;
+ interior_ring = {0, 1, 1, 1, 0, 0} ;
 }
 ```
