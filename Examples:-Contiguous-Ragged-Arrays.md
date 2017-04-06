@@ -1,5 +1,5 @@
 # Examples - Contiguous Ragged Arrays  
-Created 2017-03-27 18:28:12   
+Created 2017-04-06 09:27:46   
 
 ## Point (2D)  
 Well Known Text (WKT): ```POINT (30 10) ```  
@@ -7,11 +7,8 @@ Common Data Language (CDL):
 ```  
 netcdf sample_point {
 dimensions:
-	char = 1 ;
 	instance = 1 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(instance) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -23,19 +20,24 @@ variables:
 	float geometry_container ;
 		geometry_container:geometry_type = "point" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
 data:
-
- instance_name =
-  "1" ;
 
  x = 30 ;
 
  y = 10 ;
 
  geometry_container = _ ;
+
+ crs = _ ;
 }
   
 ```  
@@ -46,12 +48,9 @@ Common Data Language (CDL):
 ```  
 netcdf sample_linestring {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 3 ;
+	instance = 1 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -64,15 +63,18 @@ variables:
 		geometry_container:geometry_type = "line" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
 data:
-
- instance_name =
-  "1" ;
 
  x = 30, 10, 40 ;
 
@@ -81,6 +83,8 @@ data:
  geometry_container = _ ;
 
  node_count = 3 ;
+
+ crs = _ ;
 }
   
 ```  
@@ -91,12 +95,9 @@ Common Data Language (CDL):
 ```  
 netcdf sample_polygon {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 5 ;
+	instance = 1 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -109,15 +110,18 @@ variables:
 		geometry_container:geometry_type = "polygon" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
 data:
-
- instance_name =
-  "1" ;
 
  x = 30, 40, 20, 10, 30 ;
 
@@ -126,6 +130,8 @@ data:
  geometry_container = _ ;
 
  node_count = 5 ;
+
+ crs = _ ;
 }
   
 ```  
@@ -136,12 +142,9 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipoint {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 4 ;
+	instance = 1 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -154,15 +157,18 @@ variables:
 		geometry_container:geometry_type = "multipoint" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
 data:
-
- instance_name =
-  "1" ;
 
  x = 10, 40, 20, 30 ;
 
@@ -171,6 +177,8 @@ data:
  geometry_container = _ ;
 
  node_count = 4 ;
+
+ crs = _ ;
 }
   
 ```  
@@ -181,13 +189,10 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multilinestring {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 7 ;
+	instance = 1 ;
 	part = 2 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -200,18 +205,21 @@ variables:
 		geometry_container:geometry_type = "multiline" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 		geometry_container:part_node_count = "part_node_count" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
 data:
-
- instance_name =
-  "1" ;
 
  x = 10, 20, 10, 40, 30, 40, 30 ;
 
@@ -220,6 +228,8 @@ data:
  geometry_container = _ ;
 
  node_count = 7 ;
+
+ crs = _ ;
 
  part_node_count = 3, 4 ;
 }
@@ -232,13 +242,10 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipolygon {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 9 ;
+	instance = 1 ;
 	part = 2 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -251,18 +258,21 @@ variables:
 		geometry_container:geometry_type = "multipolygon" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 		geometry_container:part_node_count = "part_node_count" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
 
 // global attributes:
 		:Conventions = "CF-1.8" ;
 data:
-
- instance_name =
-  "1" ;
 
  x = 30, 45, 10, 30, 15, 40, 10, 5, 15 ;
 
@@ -271,6 +281,8 @@ data:
  geometry_container = _ ;
 
  node_count = 9 ;
+
+ crs = _ ;
 
  part_node_count = 4, 5 ;
 }
@@ -283,13 +295,10 @@ Common Data Language (CDL):
 ```  
 netcdf sample_polygon_hole {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 9 ;
+	instance = 1 ;
 	part = 2 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -302,10 +311,16 @@ variables:
 		geometry_container:geometry_type = "polygon" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 		geometry_container:part_node_count = "part_node_count" ;
 		geometry_container:interior_ring = "interior_ring" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
 	int interior_ring(part) ;
@@ -315,9 +330,6 @@ variables:
 		:Conventions = "CF-1.8" ;
 data:
 
- instance_name =
-  "1" ;
-
  x = 35, 45, 15, 10, 35, 20, 35, 30, 20 ;
 
  y = 10, 45, 40, 20, 10, 30, 35, 20, 30 ;
@@ -325,6 +337,8 @@ data:
  geometry_container = _ ;
 
  node_count = 9 ;
+
+ crs = _ ;
 
  part_node_count = 5, 4 ;
 
@@ -339,13 +353,10 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipolygon_hole {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 14 ;
+	instance = 1 ;
 	part = 3 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -358,10 +369,16 @@ variables:
 		geometry_container:geometry_type = "multipolygon" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 		geometry_container:part_node_count = "part_node_count" ;
 		geometry_container:interior_ring = "interior_ring" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
 	int interior_ring(part) ;
@@ -371,9 +388,6 @@ variables:
 		:Conventions = "CF-1.8" ;
 data:
 
- instance_name =
-  "1" ;
-
  x = 40, 20, 45, 40, 20, 10, 10, 30, 45, 20, 30, 20, 20, 30 ;
 
  y = 40, 45, 30, 40, 35, 30, 10, 5, 20, 35, 20, 15, 25, 20 ;
@@ -381,6 +395,8 @@ data:
  geometry_container = _ ;
 
  node_count = 14 ;
+
+ crs = _ ;
 
  part_node_count = 4, 6, 4 ;
 
@@ -395,13 +411,10 @@ Common Data Language (CDL):
 ```  
 netcdf sample_multipolygons_holes {
 dimensions:
-	char = 1 ;
-	instance = 1 ;
 	node = 25 ;
+	instance = 1 ;
 	part = 6 ;
 variables:
-	char instance_name(instance, char) ;
-		instance_name:geometry = "geometry_container" ;
 	double x(node) ;
 		x:units = "degrees_east" ;
 		x:standard_name = "longitude" ;
@@ -414,10 +427,16 @@ variables:
 		geometry_container:geometry_type = "multipolygon" ;
 		geometry_container:node_count = "node_count" ;
 		geometry_container:node_coordinates = "x y" ;
+		geometry_container:crs = "crs" ;
 		geometry_container:part_node_count = "part_node_count" ;
 		geometry_container:interior_ring = "interior_ring" ;
 	int node_count(instance) ;
 		node_count:long_name = "count of coordinates in each instance geometry" ;
+	float crs ;
+		crs:grid_mapping_name = "latitude_longitude" ;
+		crs:semi_major_axis = 6378137. ;
+		crs:inverse_flattening = 298.257223563 ;
+		crs:longitude_of_prime_meridian = 0. ;
 	int part_node_count(part) ;
 		part_node_count:long_name = "count of nodes in each geometry part" ;
 	int interior_ring(part) ;
@@ -426,9 +445,6 @@ variables:
 // global attributes:
 		:Conventions = "CF-1.8" ;
 data:
-
- instance_name =
-  "1" ;
 
  x = 0, 20, 20, 0, 0, 1, 10, 19, 1, 5, 7, 9, 5, 11, 13, 15, 11, 5, 9, 7, 5, 
     11, 15, 13, 11 ;
@@ -439,6 +455,8 @@ data:
  geometry_container = _ ;
 
  node_count = 25 ;
+
+ crs = _ ;
 
  part_node_count = 5, 4, 4, 4, 4, 4 ;
 
