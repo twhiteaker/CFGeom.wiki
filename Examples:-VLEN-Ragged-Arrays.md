@@ -1,5 +1,5 @@
 # Examples - VLEN Ragged Arrays (NetCDF4 Only)
-Created 2017-03-27 08:44:58.423000
+Created 2018-02-01 16:16:50.120000
 
 ## Point (2D)
 Well-Known Text (WKT): ```POINT (30 10)```
@@ -14,9 +14,9 @@ variables:
     geometry_container:geometry_type = "point" ;
     geometry_container:node_coordinates = "x y" ;
   double x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   double y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -42,11 +42,11 @@ variables:
     geometry_container:geometry_type = "point" ;
     geometry_container:node_coordinates = "x y z" ;
   double x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   double y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   double z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -76,9 +76,9 @@ variables:
     geometry_container:geometry_type = "line" ;
     geometry_container:node_coordinates = "x y" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -106,11 +106,11 @@ variables:
     geometry_container:geometry_type = "line" ;
     geometry_container:node_coordinates = "x y z" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   node_VLType z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -140,9 +140,9 @@ variables:
     geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -170,11 +170,11 @@ variables:
     geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y z" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   node_VLType z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -201,12 +201,12 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multipoint" ;
+    geometry_container:geometry_type = "point" ;
     geometry_container:node_coordinates = "x y" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -231,14 +231,14 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multipoint" ;
+    geometry_container:geometry_type = "point" ;
     geometry_container:node_coordinates = "x y z" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   node_VLType z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -266,13 +266,13 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multiline" ;
+    geometry_container:geometry_type = "line" ;
     geometry_container:node_coordinates = "x y" ;
     geometry_container:part_node_count = "part_node_count" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
 
@@ -302,15 +302,15 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multiline" ;
+    geometry_container:geometry_type = "line" ;
     geometry_container:node_coordinates = "x y z" ;
     geometry_container:part_node_count = "part_node_count" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   node_VLType z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
 
@@ -342,13 +342,13 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multipolygon" ;
+    geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y" ;
     geometry_container:part_node_count = "part_node_count" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
 
@@ -378,15 +378,15 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multipolygon" ;
+    geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y z" ;
     geometry_container:part_node_count = "part_node_count" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   node_VLType z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
 
@@ -423,13 +423,13 @@ variables:
     geometry_container:part_node_count = "part_node_count" ;
     geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
   part_nodes_VLType interior_ring(instance) ;
-    interior_ring:long_name = "type of each geometry part" ;
+    interior_ring:long_name = "type of each polygon geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -464,15 +464,15 @@ variables:
     geometry_container:part_node_count = "part_node_count" ;
     geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   node_VLType z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
   part_nodes_VLType interior_ring(instance) ;
-    interior_ring:long_name = "type of each geometry part" ;
+    interior_ring:long_name = "type of each polygon geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -504,18 +504,18 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multipolygon" ;
+    geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y" ;
     geometry_container:part_node_count = "part_node_count" ;
     geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
   part_nodes_VLType interior_ring(instance) ;
-    interior_ring:long_name = "type of each geometry part" ;
+    interior_ring:long_name = "type of each polygon geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -545,20 +545,20 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multipolygon" ;
+    geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y z" ;
     geometry_container:part_node_count = "part_node_count" ;
     geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   node_VLType z(instance) ;
-    z:cf_role = "geometry_z_node" ;
+    z:axis = "Z" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
   part_nodes_VLType interior_ring(instance) ;
-    interior_ring:long_name = "type of each geometry part" ;
+    interior_ring:long_name = "type of each polygon geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
@@ -590,18 +590,18 @@ dimensions:
   instance = 1 ;
 variables:
   int geometry_container ;
-    geometry_container:geometry_type = "multipolygon" ;
+    geometry_container:geometry_type = "polygon" ;
     geometry_container:node_coordinates = "x y" ;
     geometry_container:part_node_count = "part_node_count" ;
     geometry_container:interior_ring = "interior_ring" ;
   node_VLType x(instance) ;
-    x:cf_role = "geometry_x_node" ;
+    x:axis = "X" ;
   node_VLType y(instance) ;
-    y:cf_role = "geometry_y_node" ;
+    y:axis = "Y" ;
   part_nodes_VLType part_node_count(instance) ;
     part_node_count:long_name = "count of nodes in each geometry part" ;
   part_nodes_VLType interior_ring(instance) ;
-    interior_ring:long_name = "type of each geometry part" ;
+    interior_ring:long_name = "type of each polygon geometry part" ;
 
 // global attributes:
     :Conventions = "CF-1.8" ;
