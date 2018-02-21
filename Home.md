@@ -1,14 +1,14 @@
-_Version 0.2.0_
+_Version 0.3.0_
 
-# DRAFT - NetCDF-CF Convention for Representing Simple Geometries
+# NetCDF-CF Convention for Representing Geometries
 
 ## Overview
 
-This NetCDF-CF extension provides a mechanism to specify a geometry as the spatial representation of the indices of a dimension. The intended use case for this functionality is specifying a geometry for each instance in a timeSeries featureType discrete sampling geometry, which only supports a point representation for the instances on its own. 
+This NetCDF-CF convention provides a mechanism to specify a geometry as the spatial representation of the indices of a dimension. The intended use case for this functionality is specifying a geometry for each instance in a timeSeries featureType discrete sampling geometry, which only supports a point representation for the instances on its own. 
 
 A `geometry` attribute contains a variable name of what we will refer to as a geometry container variable. This geometry container is similar to the coordinate reference system container variable in that it contains no data, but holds metadata and points to other variables that make up the geometry. The geometry container must hold `geometry_type` and `node_coordinates` attributes. Depending on the `geometry_type`, the geometry container may also need to contain `node_count`, `part_node_count`, and `interior_ring` attributes. These attributes are described in detail below.
 
-While this proposal is applicable to any variable with a dimension for which a geometry exists for each position, the use case that prompted it requires that geometry be joined to the instance dimension of a Discrete Sampling Geometry `timeSeries` featureType. In this case, any data variable can be given a `geometry` attribute that is to be interpreted as the representative geometry for the quantity held in the variable. An example of this is areal average precipitation over a watershed. 
+While this is applicable to any variable with a dimension for which a geometry exists for each position, the use case that prompted it requires that geometry be joined to the instance dimension of a Discrete Sampling Geometry `timeSeries` featureType. In this case, any data variable can be given a `geometry` attribute that is to be interpreted as the representative geometry for the quantity held in the variable. An example of this is areal average precipitation over a watershed. 
 
 Note that several geometry types could be encoded in a single file. For example, a watershed model may have estimates of discharge at catchment outlet points, average stream conditions associated with the channels in catchments, and average precipitation over catchment areas. In this case, the number of modeling units and IDs of the modeling units remain the same, but the geospatial element that should be used to interpret the model data is different for each type of variable.
 
@@ -21,7 +21,7 @@ Note that several geometry types could be encoded in a single file. For example,
  * Geometry Container
  > A variable, identified by a `geometry` attribute of a data variable that contains only attributes of the geometry in question.
  * Geometry Type
- > In this CF extension geometry type is limited to point, line, polygon and types. This includes both single and multipart features.  Other types exist and may be introduced in a later version of the specification.
+ > In this CF convention geometry type is limited to point, line, polygon and types. This includes both single and multipart features.  Other types exist and may be introduced in a later version of the specification.
  * Inside
  > A polygon node ring that forms a hole in an encompassing polygon ring.
  * Multipart Geometry
@@ -54,7 +54,7 @@ Carried by a geometry container and contains the name of the variable that indic
 **geometry**  
 Can be carried by any variable that shares a dimension with the geometry instances defined by the geometry container variable named by this attribute. Comparable to the `cell_bounds` attribute, but links to representative geometry for each position of the shared dimension.
 
-The `grid_mapping` and `coordinates` attributes can be carried by the geometry container variable provided they are also carried by the data variables associated with the container. If a `coordinates` attribute is carried by the geometry container variable, then the coordinates would be the representative point (e.g., centroid) of a given geometry, which would be used by software that cannot interpret NetCDF-CF simple geometries.  Coordinate variables which correspond to node coordinate variables must also have the `axis` attribute. 
+The `grid_mapping` and `coordinates` attributes can be carried by the geometry container variable provided they are also carried by the data variables associated with the container. If a `coordinates` attribute is carried by the geometry container variable, then the coordinates would be the representative point (e.g., centroid) of a given geometry, which would be used by software that cannot interpret NetCDF-CF geometries.  Coordinate variables which correspond to node coordinate variables must also have the `axis` attribute. 
 
 ## Associating Geometries with Data Variables
 
@@ -72,7 +72,7 @@ Polygons with inside rings require the addition of an `interior_ring` attribute 
 
 ## Polygon Encoding Considerations
 
-The ecosystem of polygon specifications and software implementations of those specifications varies in how polygons are encoded. For example, some specifications require the last node of a polygon to be equivalent to the first as in the triangle described by the four nodes (0 0, 2 0, 1 2, 0 0), whereas others can represent a triangle with only three nodes as in (0 0, 2 0, 1 2). NetCDF-CF polygon encoding rules were inspired by conventions described in [ [OGC_SFA] ](#ogc_sfa), the some departures from those conventions were permitted based on recommendations by the CF community.
+The ecosystem of polygon specifications and software implementations of those specifications varies in how polygons are encoded. For example, some specifications require the last node of a polygon to be equivalent to the first as in the triangle described by the four nodes (0 0, 2 0, 1 2, 0 0), whereas others can represent a triangle with only three nodes as in (0 0, 2 0, 1 2). NetCDF-CF polygon encoding rules were inspired by conventions described in [ [OGC_SFA] ](#ogc_sfa), though some departures from those conventions are permitted based on recommendations by the CF community.
 
 ### Polygon Node Order within Rings (Polygon Holes)
 
@@ -86,7 +86,7 @@ The [ [OGC_SFA] ](#ogc_sfa) convention of closing polygons by making the first a
 
 ### Python
 
-https://github.com/twhiteaker/netCDF-CF-simple-geometry/tree/master/src/python/ncsg
+https://github.com/twhiteaker/netCDF-CF-simple-geometry/tree/master/src/python/ncgeom
 
 ### R
 
